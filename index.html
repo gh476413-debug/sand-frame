@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>html{color-scheme:light}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Sand Frame Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a gallery wall stage on top, then the build sheet (dimensions, parts, assumptions) below. */
+:root{
+  --bg:#eceeec; --surface:#fbfcfb; --fg:#18201c; --muted:#5a6762; --line:#d3dad6;
+  --accent:#2c6b5a; --accent-fg:#ffffff; --chip:#e1e8e4;
+  --wall:#dcdcd6; --wall-shade:#c9c9c2;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111513; --surface:#181e1b; --fg:#e4eae7; --muted:#93a29b; --line:#2a3430;
+    --accent:#72c4aa; --accent-fg:#0c1210; --chip:#222b27; --wall:#3a3b38; --wall-shade:#2c2d2a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111513; --surface:#181e1b; --fg:#e4eae7; --muted:#93a29b; --line:#2a3430;
+  --accent:#72c4aa; --accent-fg:#0c1210; --chip:#222b27; --wall:#3a3b38; --wall-shade:#2c2d2a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:22px}
+.eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1;letter-spacing:-.02em}
+.lede{margin:10px 0 0;max-width:70ch;color:var(--muted)}
+.stage{position:relative;height:min(620px,78vw);min-height:360px;border-radius:6px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%, var(--wall) 0%, var(--wall-shade) 100%);
+  perspective:1600px;touch-action:none;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.scene{position:absolute;left:50%;top:48%;transform-style:preserve-3d}
+.box{position:absolute;transform-style:preserve-3d}
+.face{position:absolute;left:0;top:0;backface-visibility:hidden}
+.face canvas{display:block;width:100%;height:100%}
+.shadow{position:absolute;left:0;top:0;border-radius:2px;box-shadow:18px 34px 60px rgba(0,0,0,.38),4px 8px 14px rgba(0,0,0,.22)}
+.front{display:flex;align-items:center;justify-content:center}
+.mat{display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 2px 3px 6px rgba(0,0,0,.22)}
+.screen{position:relative;background:#111;box-shadow:0 0 0 2px #0b0b0b}
+.screen canvas{display:block;width:100%;height:100%}
+.sleeve-outline{position:absolute;border:1.5px dashed rgba(220,60,40,.9);pointer-events:none}
+.sleeve-outline span{position:absolute;top:-20px;left:0;font-family:var(--f-mono);font-size:11px;color:rgba(200,50,30,1);white-space:nowrap}
+.hint{position:absolute;left:12px;bottom:10px;font-family:var(--f-mono);font-size:12px;color:rgba(40,40,40,.65)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.group{display:flex;flex-direction:column;gap:6px;min-width:0}
+.group > span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--fg);padding:8px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{font:inherit;font-size:14px;padding:7px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;padding-bottom:8px}
+.check input{accent-color:var(--accent)}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:18px}
+.dims{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px;margin:0}
+.dims dt{color:var(--muted)}
+.dims dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.bom{gap:12px}
+.tablewrap{overflow-x:auto}
+.bom table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.bom th{text-align:left;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.bom td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.bom td:nth-child(2){color:var(--muted)}
+.bom .num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bom tr.opt td{font-style:italic}
+.bom tfoot td{font-weight:600;border-bottom:0;padding-top:9px}
+.bom tfoot tr:last-child td{font-weight:400;color:var(--muted)}
+.chip{font-family:var(--f-mono);font-size:12px;background:var(--chip);border-radius:3px;padding:3px 7px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Sand Score · wall frame · prototype 1</p>
+    <h1>Sand Frame</h1>
+    <p class="lede">A square shadow-box frame sized to record sleeves. The prototype puts a cheap 7.6″ square screen in a 10″ sleeve-size frame; the 7″, 10″ and 12″ versions use larger square screens whose image matches the sleeve. The outer sides carry printed relief tiles of sand patterns, one song per side. Drag the frame to turn it. All three sizes are drawn to the same scale.</p>
+  </header>
+
+  <div class="stage" id="stage" aria-label="3D mockup of the frame on a wall">
+    <div class="scene" id="scene">
+      <div class="box" id="box"></div>
+    </div>
+    <span class="hint">Drag to rotate</span>
+  </div>
+
+  <div class="controls">
+    <div class="group"><span>Layout</span>
+      <div class="seg" id="layoutSeg">
+        <button data-v="proto" aria-pressed="true">Prototype · 7.6″ screen</button>
+        <button data-v="s7" aria-pressed="false">7″ single</button>
+        <button data-v="s10" aria-pressed="false">10″ record</button>
+        <button data-v="s12" aria-pressed="false">12″ LP</button>
+      </div>
+    </div>
+    <div class="group"><span>View</span>
+      <div class="seg" id="viewSeg">
+        <button data-v="front" aria-pressed="false">Front</button>
+        <button data-v="angle" aria-pressed="true">Angled</button>
+        <button data-v="side" aria-pressed="false">Side</button>
+        <button data-v="below" aria-pressed="false">From below</button>
+      </div>
+    </div>
+    <div class="group"><span>Frame filament</span>
+      <select id="filament">
+        <option value="charcoal">Charcoal grey</option>
+        <option value="black">Matte black</option>
+        <option value="white">Warm white</option>
+        <option value="wood">Wood-fill PLA</option>
+      </select>
+    </div>
+    <div class="group"><span>Mat</span>
+      <select id="matSel">
+        <option value="paper">Off-white</option>
+        <option value="char">Charcoal</option>
+        <option value="black">Black</option>
+      </select>
+    </div>
+    <label class="check"><input type="checkbox" id="lpOutline"> Show the record sleeve outline</label>
+  </div>
+
+  <section class="sheet">
+    <div class="card">
+      <h2>Dimensions</h2>
+      <dl class="dims" id="dims"></dl>
+    </div>
+    <div class="card">
+      <h2>Inside the box</h2>
+      <ul id="parts"></ul>
+    </div>
+    <div class="card">
+      <h2>Side textures</h2>
+      <p>Each outer side carries one song. Each tile is a single held moment of that song, drawn as raised sand lines about 1 mm high. These are placeholder songs until you pick your favorites.</p>
+      <div class="legend" id="legend"></div>
+      <p id="printNote"></p>
+    </div>
+  </section>
+
+  <section class="card bom" aria-labelledby="bomH">
+    <h2 id="bomH">Prototype materials cost</h2>
+    <p>One prototype in the 10″ sleeve-size frame with the 7.6″ screen. "Listed" prices come from store listings checked in December 2026; "Estimate" prices are typical retail and should be checked. Tax and shipping are not included.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Item</th><th>Notes</th><th>Basis</th><th class="num">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Square screen</td><td>VIEWE 7.6″ 800 × 800, HDMI, USB-C, touch</td><td>Listed</td><td class="num">$85</td></tr>
+        <tr><td>Computer</td><td>Raspberry Pi 5, 1 GB</td><td>Listed</td><td class="num">$45</td></tr>
+        <tr><td>Pi power supply</td><td>Official 27 W USB-C (also powers the screen)</td><td>Estimate</td><td class="num">$12</td></tr>
+        <tr><td>Cooler</td><td>Pi 5 active cooler; it runs warm inside a closed box</td><td>Estimate</td><td class="num">$5</td></tr>
+        <tr><td>microSD card</td><td>32 GB, for the operating system and Sand Score</td><td>Estimate</td><td class="num">$8</td></tr>
+        <tr><td>Video cable</td><td>Short mini-HDMI to micro-HDMI</td><td>Estimate</td><td class="num">$8</td></tr>
+        <tr><td>Screen power cable</td><td>Short USB-A to USB-C</td><td>Estimate</td><td class="num">$5</td></tr>
+        <tr><td>Anti-glare film</td><td>Matte screen protector, cut to fit</td><td>Estimate</td><td class="num">$8</td></tr>
+        <tr><td>Filament</td><td>About 350 g of PLA for rails, mat and back panel</td><td>Estimate</td><td class="num">$8</td></tr>
+        <tr><td>Hardware</td><td>Heat-set inserts, M2.5 and M3 screws, wall cleat</td><td>Estimate</td><td class="num">$6</td></tr>
+        <tr class="opt"><td>Microphone (optional)</td><td>Mini USB mic for live listening and song recognition</td><td>Estimate</td><td class="num">$8</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">Total without microphone</td><td class="num">$190</td></tr>
+        <tr><td colspan="3">Total with microphone</td><td class="num">$198</td></tr>
+        <tr><td colspan="3">Same build on a Pi Zero 2 W ($15) instead of a Pi 5</td><td class="num">≈ $158</td></tr>
+      </tfoot>
+    </table></div>
+  </section>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const LAYOUTS = {
+  proto: { label: '10″ record', sleeve: 260, disc: 250, active: 135, rail: 20, mat: 42.5, depth: 45,
+         screen: 'VIEWE 7.6″ square, 800 × 800, 1,000 nits, HDMI and touch built in, USB-C power', price: 'about $85' },
+  s7:  { label: '7″ single', sleeve: 184, disc: 175, active: 180, rail: 20, mat: 10, depth: 50,
+         screen: '10″ square IPS, 1200 × 1200 (MIPI panel, needs an HDMI driver board)', price: 'about $42 panel only, or $90–114 from Tailor Pixels' },
+  s10: { label: '10″ record', sleeve: 260, disc: 250, active: 264, rail: 22, mat: 10, depth: 55,
+         screen: '14.7″ square, 1080 × 1080, 900 nits, sold with an HDMI driver board', price: 'about $215' },
+  s12: { label: '12″ LP', sleeve: 314, disc: 302, active: 305, rail: 24, mat: 10, depth: 60,
+         screen: '17″ square, 1920 × 1920, 350 nits, anti-glare, HDMI', price: 'price on request (industrial signage)' }
+};
+for (const k in LAYOUTS) { const L = LAYOUTS[k]; L.outer = L.active + 2 * (L.mat + L.rail); }
+const FILAMENT = { black: [42, 42, 44], charcoal: [92, 96, 98], white: [226, 221, 210], wood: [150, 108, 70] };
+const MATS = { paper: '#ece9e1', char: '#3a3d3e', black: '#161718' };
+const SONGS = [
+  { name: 'Track 1', side: 'Left', notes: [45, 52, 57, 60, 64, 69, 72] },
+  { name: 'Track 2', side: 'Top', notes: [50, 57, 62, 65, 69, 74, 77] },
+  { name: 'Track 3', side: 'Right', notes: [43, 50, 55, 59, 62, 67, 71] },
+  { name: 'Track 4', side: 'Bottom', notes: [40, 47, 52, 56, 59, 64, 68] }
+];
+const NOTES = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const noteName = m => NOTES[m % 12] + (Math.floor(m / 12) - 1);
+const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+function modeFor(m, rmax = 12) {
+  const f = hz(m), FMIN = 40, FMAX = 4000, rmin = 1.6;
+  const s = Math.min(1, Math.max(0, (Math.sqrt(f) - Math.sqrt(FMIN)) / (Math.sqrt(FMAX) - Math.sqrt(FMIN))));
+  const r = rmin + (rmax - rmin) * s, pc = m % 12, th = (pc + 0.5) / 12 * (Math.PI / 4);
+  let a = Math.max(1, Math.round(r * Math.cos(th))), b = Math.round(r * Math.sin(th));
+  if (a === b) b = Math.max(0, a - 1);
+  return { a: a + 1, b, sgn: (Math.floor(m / 12) % 2 === 0) ? 1 : -1 };
+}
+const field = (md, u, v) => Math.cos(md.a * Math.PI * u) * Math.cos(md.b * Math.PI * v) + md.sgn * Math.cos(md.b * Math.PI * u) * Math.cos(md.a * Math.PI * v);
+
+const P = { layout: 'proto', view: 'angle', filament: 'charcoal', mat: 'paper', outline: false };
+const VIEWS = { front: [0, 0], angle: [-40, 10], side: [-70, 4], below: [-24, -38] };
+let rotY = -40, rotX = 10;
+
+// ---------- relief strip textures ----------
+function drawStrip(lenMM, depthMM, notes, vertical, rgb) {
+  const T = 120, n = Math.max(3, Math.round(lenMM / depthMM)), gap = 0;
+  const L = Math.round(T * lenMM / depthMM);
+  const cv = document.createElement('canvas');
+  cv.width = vertical ? T : L; cv.height = vertical ? L : T;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height), d = img.data;
+  const tileLen = L / n;
+  const lx = -0.45, ly = -0.55, lz = 0.7, ln = Math.hypot(lx, ly, lz);
+  const H = (md, u, v) => { const V = field(md, u, v); return Math.exp(-(V * V) / 0.035); };
+  for (let t = 0; t < n; t++) {
+    const md = modeFor(notes[t % notes.length]);
+    const start = Math.round(t * tileLen), end = Math.round((t + 1) * tileLen);
+    for (let i = start; i < end; i++) {
+      for (let j = 0; j < T; j++) {
+        const along = (i - start + 0.5) / (end - start), across = (j + 0.5) / T;
+        const inset = 0.07;
+        let shade, raised = 0;
+        if (along < inset || along > 1 - inset || across < inset || across > 1 - inset) {
+          shade = 0.86; // flat border between tiles
+          if (Math.abs(along - inset) < 0.012 || Math.abs(along - (1 - inset)) < 0.012 || Math.abs(across - inset) < 0.012 || Math.abs(across - (1 - inset)) < 0.012) shade = 0.7;
+        } else {
+          const u = (along - inset) / (1 - 2 * inset), v = (across - inset) / (1 - 2 * inset), e = 0.004;
+          const h = H(md, u, v);
+          const dx = (H(md, u + e, v) - H(md, u - e, v)) / (2 * e) * 0.035;
+          const dy = (H(md, u, v + e) - H(md, u, v - e)) / (2 * e) * 0.035;
+          let nx = -dx, ny = -dy, nz = 1; const nn = Math.hypot(nx, ny, nz); nx /= nn; ny /= nn; nz /= nn;
+          let sx = nx, sy = ny; if (vertical) { sx = ny; sy = nx; }
+          const lam = Math.max(0, (sx * lx + sy * ly + nz * lz) / ln);
+          shade = 0.42 + 0.62 * lam; raised = h;
+        }
+        const px = vertical ? j : i, py = vertical ? i : j, k = (py * cv.width + px) * 4;
+        const lift = 1 + raised * 0.18;
+        d[k] = Math.min(255, rgb[0] * shade * lift + 10 * raised);
+        d[k + 1] = Math.min(255, rgb[1] * shade * lift + 10 * raised);
+        d[k + 2] = Math.min(255, rgb[2] * shade * lift + 10 * raised);
+        d[k + 3] = 255;
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return { cv, n };
+}
+
+// ---------- live screen ----------
+const SCR = 420, G = 96, N = 9000;
+let scrCv = null, scrCtx = null, scrImg = null, scr32 = null;
+const E = new Float32Array(G * G), GX = new Float32Array(G * G), GY = new Float32Array(G * G);
+const px = new Float32Array(N), py = new Float32Array(N);
+let seedS = 12345; const rnd = () => { seedS ^= seedS << 13; seedS >>>= 0; seedS ^= seedS >>> 17; seedS ^= seedS << 5; seedS >>>= 0; return seedS / 4294967296; };
+for (let i = 0; i < N; i++) { px[i] = rnd(); py[i] = rnd(); }
+let curMode = 0, modeT = 0, Gmean = 1, Emean = 1;
+const seq = SONGS.flatMap(s => s.notes.slice(2, 6));
+function buildField(md, alpha) {
+  let sum = 0;
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+    const V = field(md, (x + 0.5) / G, (y + 0.5) / G), i = y * G + x;
+    E[i] = E[i] * (1 - alpha) + V * V * alpha; sum += E[i];
+  }
+  Emean = sum / (G * G) || 1; let gs = 0;
+  for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+    const i = y * G + x, xl = x > 0 ? i - 1 : i, xr = x < G - 1 ? i + 1 : i, yu = y > 0 ? i - G : i, yd = y < G - 1 ? i + G : i;
+    GX[i] = (E[xr] - E[xl]) * G / ((xr - xl) || 1); GY[i] = (E[yd] - E[yu]) * G / (((yd - yu) / G) || 1);
+    gs += Math.abs(GX[i]) + Math.abs(GY[i]);
+  }
+  Gmean = gs / (2 * G * G) || 1;
+}
+buildField(modeFor(seq[0]), 1);
+function stepSand() {
+  const D = 0.0024 / Gmean, invE = 1 / Emean;
+  for (let p = 0; p < N; p++) {
+    let x = px[p], y = py[p];
+    const ix = Math.min(G - 1, (x * G) | 0), iy = Math.min(G - 1, (y * G) | 0), i = iy * G + ix;
+    const en = E[i] * invE, k = 0.006 * Math.sqrt(en);
+    x += -GX[i] * D + k * (rnd() * 2 - 1); y += -GY[i] * D + k * (rnd() * 2 - 1);
+    if (x < 0) x = -x; else if (x >= 1) x = 1.9999 - x;
+    if (y < 0) y = -y; else if (y >= 1) y = 1.9999 - y;
+    px[p] = x; py[p] = y;
+  }
+}
+const pack = (r, g, b) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+const BG = pack(28, 33, 37), INK = pack(238, 226, 200);
+function drawScreen() {
+  if (!scrCtx) return;
+  scr32.fill(BG);
+  for (let p = 0; p < N; p++) scr32[((py[p] * SCR) | 0) * SCR + ((px[p] * SCR) | 0)] = INK;
+  scrCtx.putImageData(scrImg, 0, 0);
+}
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(t) {
+  if (t - modeT > 3200) { modeT = t; curMode = (curMode + 1) % seq.length; }
+  buildField(modeFor(seq[curMode]), 0.08);
+  stepSand(); stepSand();
+  drawScreen();
+  if (!reduce) requestAnimationFrame(animate);
+}
+
+// ---------- build box ----------
+function build() {
+  const L = LAYOUTS[P.layout], stage = $('stage');
+  const maxOuter = LAYOUTS.s12.outer;
+  const s = Math.min(stage.clientWidth * 0.5, stage.clientHeight * 0.62) / maxOuter;
+  const W = L.outer * s, Dp = L.depth * s, rgb = FILAMENT[P.filament];
+  const box = $('box'); box.innerHTML = '';
+  box.style.width = W + 'px'; box.style.height = W + 'px';
+  box.style.left = (-W / 2) + 'px'; box.style.top = (-W / 2) + 'px';
+  const face = (cls, w, h, tf) => { const f = document.createElement('div'); f.className = 'face ' + cls; f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.left = (W - w) / 2 + 'px'; f.style.top = (W - h) / 2 + 'px'; f.style.transform = tf; box.appendChild(f); return f; };
+  const sh = document.createElement('div'); sh.className = 'shadow'; sh.style.width = W + 'px'; sh.style.height = W + 'px'; sh.style.transform = `translateZ(${-Dp / 2 - 1}px)`; box.appendChild(sh);
+
+  const front = face('front', W, W, `translateZ(${Dp / 2}px)`);
+  const [r, g, b] = rgb;
+  front.style.background = `linear-gradient(135deg, rgb(${r + 14},${g + 14},${b + 14}), rgb(${r},${g},${b}))`;
+  front.style.boxShadow = 'inset 0 0 0 1px rgba(0,0,0,.25)';
+  const mat = document.createElement('div'); mat.className = 'mat';
+  const mw = (L.outer - 2 * L.rail) * s; mat.style.width = mw + 'px'; mat.style.height = mw + 'px'; mat.style.background = MATS[P.mat];
+  front.appendChild(mat);
+  const scr = document.createElement('div'); scr.className = 'screen';
+  scr.style.width = L.active * s + 'px'; scr.style.height = L.active * s + 'px'; mat.appendChild(scr);
+  if (!scrCv) { scrCv = document.createElement('canvas'); scrCv.width = SCR; scrCv.height = SCR; scrCtx = scrCv.getContext('2d'); scrImg = scrCtx.createImageData(SCR, SCR); scr32 = new Uint32Array(scrImg.data.buffer); scrCv.setAttribute('aria-label', 'Sand pattern on the screen'); }
+  scr.appendChild(scrCv);
+  if (P.outline) {
+    const o = document.createElement('div'); o.className = 'sleeve-outline'; const sz = L.sleeve * s;
+    o.style.width = sz + 'px'; o.style.height = sz + 'px'; o.style.left = (W - sz) / 2 + 'px'; o.style.top = (W - sz) / 2 + 'px';
+    o.innerHTML = `<span>${L.label} sleeve · ${L.sleeve} mm</span>`; front.appendChild(o);
+  }
+  const strips = SONGS.map((song, i) => drawStrip(L.outer, L.depth, song.notes, i % 2 === 0, rgb));
+  const addStrip = (cls, w, h, tf, strip, dark) => {
+    const f = face(cls, w, h, tf); strip.cv.style.filter = `brightness(${dark})`;
+    const c = strip.cv.cloneNode(); c.getContext('2d').drawImage(strip.cv, 0, 0); c.style.filter = `brightness(${dark})`; f.appendChild(c);
+  };
+  addStrip('left', Dp, W, `rotateY(-90deg) translateZ(${W / 2}px)`, strips[0], 1.05);
+  addStrip('top', W, Dp, `rotateX(90deg) translateZ(${W / 2}px)`, strips[1], 1.12);
+  addStrip('right', Dp, W, `rotateY(90deg) translateZ(${W / 2}px)`, strips[2], 0.8);
+  addStrip('bottom', W, Dp, `rotateX(-90deg) translateZ(${W / 2}px)`, strips[3], 0.62);
+  applyRot(); drawScreen(); sheet(strips[0].n);
+}
+function applyRot() { $('box').style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`; }
+
+function sheet(tiles) {
+  const L = LAYOUTS[P.layout], cm = v => (v / 10).toFixed(1) + ' cm', inch = v => (v / 25.4).toFixed(1) + '″';
+  $('dims').innerHTML = [
+    ['Visible image', `${cm(L.active)} sq · ${inch(L.active)}`],
+    [`${L.label} sleeve`, `${cm(L.sleeve)} sq`],
+    ['Image vs. sleeve', `${Math.round(100 * L.active / L.sleeve)}%`],
+    ['Outer frame', `${cm(L.outer)} sq · ${inch(L.outer)}`],
+    [P.layout === 'proto' ? 'Mat border' : 'Mat lip over bezel', cm(L.mat)],
+    ['Box depth', cm(L.depth)]
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const parts = P.layout === 'proto' ? [
+    `Screen: ${L.screen}. About $85. Its board (14.8 × 14.3 cm) sits behind a 4.3 cm mat, leaving room for cables.`,
+    'Raspberry Pi 5 (1 GB) running Sand Score full-screen in a browser',
+    'Screen powered from the Pi\'s USB port, so a single Pi power supply is the only cable out of the frame',
+    'Mini-HDMI to micro-HDMI cable and a short USB-A to USB-C cable',
+    'Matte anti-glare film over the screen glass',
+    'Printed back panel with vents, Pi mount and French cleat'
+  ] : [
+    `Screen: ${L.screen}. ${L.price[0].toUpperCase() + L.price.slice(1)}.`,
+    'Visible image size is estimated from the diagonal. Confirm the active area with the seller before printing the mat.',
+    'Raspberry Pi 5 running Sand Score full-screen',
+    P.layout === 's7' ? 'HDMI-to-MIPI driver board matched to the panel (ask the seller for the kit)' : 'Screen power supply (12 V on most driver boards), plus a 5 V step-down for the Pi so one cable leaves the frame',
+    'Matte anti-glare film if the glass is glossy',
+    'Printed back panel with vents, Pi mount and French cleat'
+  ];
+  $('parts').innerHTML = parts.map(p => `<li>${p}</li>`).join('');
+  $('legend').innerHTML = SONGS.map(s => `<span class="chip">${s.side}: ${s.name} · ${tiles} moments</span>`).join('');
+  const pieces = Math.ceil(L.outer / 170), pieceLen = L.outer / pieces;
+  $('printNote').textContent = `Sized for a Bambu Lab A1 mini (18 × 18 cm bed): each ${(L.outer / 10).toFixed(1)} cm side prints as ${pieces} pieces of about ${(pieceLen / 10).toFixed(1)} cm, joined with dovetails on tile edges so the seams disappear into the tile borders.`;
+}
+
+// ---------- controls ----------
+function seg(id, key, cb) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    P[key] = b.dataset.v; [...$(id).children].forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); cb();
+  });
+}
+seg('layoutSeg', 'layout', build);
+seg('viewSeg', 'view', () => { [rotY, rotX] = VIEWS[P.view]; applyRot(); });
+$('filament').addEventListener('change', e => { P.filament = e.target.value; build(); });
+$('matSel').addEventListener('change', e => { P.mat = e.target.value; build(); });
+$('lpOutline').addEventListener('change', e => { P.outline = e.target.checked; build(); });
+let drag = null;
+$('stage').addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ry: rotY, rx: rotX }; $('stage').setPointerCapture(e.pointerId); });
+$('stage').addEventListener('pointermove', e => {
+  if (!drag) return;
+  rotY = Math.max(-89, Math.min(89, drag.ry + (e.clientX - drag.x) * 0.35));
+  rotX = Math.max(-60, Math.min(60, drag.rx - (e.clientY - drag.y) * 0.35));
+  applyRot(); [...$('viewSeg').children].forEach(x => x.setAttribute('aria-pressed', 'false'));
+});
+$('stage').addEventListener('pointerup', () => { drag = null; });
+$('stage').addEventListener('pointercancel', () => { drag = null; });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+
+build();
+for (let i = 0; i < 120; i++) stepSand();
+drawScreen();
+requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
