@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>html{color-scheme:light}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Sand Frame Build Drawings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a drawing sheet. Each figure is a numbered plate with its notes beside it; a parameter table closes the sheet. */
+:root{
+  --bg:#eceeec; --surface:#fbfcfb; --fg:#18201c; --muted:#5a6762; --line:#d3dad6;
+  --accent:#2c6b5a; --partA:#c9d3ce; --partB:#9fb0a8; --key:#d9a441; --corner:#55635c; --cut:#b5452f; --dim:#5a6762; --screen:#1d2226; --pi:#3f8a5e; --air:#3a7fb8; --cable:#7b5ea8;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111513; --surface:#181e1b; --fg:#e4eae7; --muted:#93a29b; --line:#2a3430;
+    --accent:#72c4aa; --partA:#3c4a44; --partB:#56685f; --key:#e0b25a; --corner:#7a8c83; --cut:#e07a62; --dim:#93a29b; --screen:#0b0e0d; --pi:#5fb184; --air:#6fb0e6; --cable:#b39ae0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111513; --surface:#181e1b; --fg:#e4eae7; --muted:#93a29b; --line:#2a3430;
+  --accent:#72c4aa; --partA:#3c4a44; --partB:#56685f; --key:#e0b25a; --corner:#7a8c83; --cut:#e07a62; --dim:#93a29b; --screen:#0b0e0d; --pi:#5fb184; --air:#6fb0e6; --cable:#b39ae0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:22px}
+.eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:10px 0 0;max-width:70ch;color:var(--muted)}
+.plate{background:var(--surface);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0}
+@media (max-width:820px){.plate{grid-template-columns:minmax(0,1fr)}}
+.fig{padding:16px;border-right:1px solid var(--line);min-width:0}
+@media (max-width:820px){.fig{border-right:0;border-bottom:1px solid var(--line)}}
+.fig svg{display:block;width:100%;height:auto}
+.notes{padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.notes h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:19px;text-wrap:balance}
+.notes .no{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.notes p{margin:0;font-size:14px}
+.notes ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:5px}
+svg text{font-family:var(--f-mono);font-size:9px;fill:var(--fg)}
+svg .dimt{fill:var(--dim);font-size:8px}
+svg .lab{font-size:9.5px}
+.pA{fill:var(--partA);stroke:var(--fg);stroke-width:.8}
+.pB{fill:var(--partB);stroke:var(--fg);stroke-width:.8}
+.key{fill:var(--key);stroke:var(--fg);stroke-width:.8}
+.scr{fill:var(--screen)}
+.seam{stroke:var(--cut);stroke-width:1.4;stroke-dasharray:4 3;fill:none}
+.dim{stroke:var(--dim);stroke-width:.6;fill:none}
+.thin{stroke:var(--fg);stroke-width:.6;fill:none}
+.pC{fill:var(--corner);stroke:var(--fg);stroke-width:.8}
+.med{fill:none;stroke:var(--key);stroke-width:1.1;stroke-linecap:round}
+.groove{fill:none;stroke:var(--fg);stroke-width:.55;opacity:.5}
+.seamc{fill:none;stroke:var(--cut);stroke-width:1.8;stroke-linejoin:round}
+.tab{fill:var(--corner);opacity:.55;stroke:var(--fg);stroke-width:.6;stroke-dasharray:2 2}
+.divider{display:flex;flex-direction:column;gap:4px;padding-top:10px}
+.divider .no{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.divider h2{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.divider p{margin:0;color:var(--muted);max-width:70ch;font-size:14px}
+.pi{fill:var(--pi);stroke:var(--fg);stroke-width:.8}
+.carrier{fill:none;stroke:var(--accent);stroke-width:2.2}
+.boss{fill:var(--surface);stroke:var(--fg);stroke-width:.8}
+.cab{fill:none;stroke:var(--cable);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cabp{fill:none;stroke:var(--key);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.air{fill:none;stroke:var(--air);stroke-width:1.6;marker-end:url(#arr)}
+.vent{fill:var(--air);opacity:.35}
+.wallh{stroke:var(--fg);stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.tile{fill:none;stroke:var(--fg);stroke-width:.6}
+.tilefill{fill:var(--partB);opacity:.55}
+.params{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.params h2{margin:0;font-family:var(--f-display);font-weight:600;font-size:19px}
+.params p{margin:0;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th{text-align:left;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.v{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.n{color:var(--muted)}
+code{font-family:var(--f-mono);font-size:13px}
+</style>
+
+<style>.sitenav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:1240px;margin:0 auto;padding-top:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px}.sitenav b{margin-right:8px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.sitenav a{color:var(--fg);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surface)}.sitenav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><b>Sand Frame</b><a href="./">Mockup</a><a href="build.html" aria-current="page">Build drawings</a><a href="inside.html">Inside in 3D</a></nav>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Sand Frame · prototype 1 · joinery</p>
+    <h1>Three ways to join the frame</h1>
+    <p class="lede">The 26 cm prototype frame is bigger than either print bed (A1 mini 18 cm, Ender 3 Pro 22 cm), so it has to be printed in pieces. Three layouts follow: L-shaped corners with bow-tie keys, corner blocks with hidden screws (recommended for the prototype), and a signature version cut along a sand line. After the layouts: how the inside is arranged and held together, the center post and corner connections, assembly order, printer notes, and Onshape parameters.</p>
+  </header>
+
+  <div class="divider"><span class="no">Layout 1</span><h2>L-shaped corners with bow-tie keys</h2><p>Four identical corner pieces meet at the middle of each side. Compact and tidy, but the keys need precise printing.</p></div>
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Front view of the frame split into four L-shaped corner pieces with seams at the middle of each side">
+        <!-- four L pieces, 260 frame drawn at 1 unit = 1 mm, origin offset 20 -->
+        <polygon class="pA" points="20,20 150,20 150,83 83,83 83,150 20,150"/>
+        <polygon class="pB" points="150,20 280,20 280,150 217,150 217,83 150,83"/>
+        <polygon class="pA" points="280,150 280,280 150,280 150,217 217,217 217,150"/>
+        <polygon class="pB" points="150,280 20,280 20,150 83,150 83,217 150,217"/>
+        <rect class="scr" x="83" y="83" width="134" height="134"/>
+        <text x="150" y="153" text-anchor="middle" style="fill:#e8e1cf">screen window 134</text>
+        <line class="seam" x1="150" y1="14" x2="150" y2="89"/>
+        <line class="seam" x1="150" y1="211" x2="150" y2="286"/>
+        <line class="seam" x1="14" y1="150" x2="89" y2="150"/>
+        <line class="seam" x1="211" y1="150" x2="286" y2="150"/>
+        <text x="51" y="52" class="lab">A</text><text x="243" y="52" class="lab">A</text>
+        <text x="243" y="252" class="lab">A</text><text x="51" y="252" class="lab">A</text>
+        <!-- dims -->
+        <line class="dim" x1="20" y1="292" x2="280" y2="292"/><line class="dim" x1="20" y1="288" x2="20" y2="296"/><line class="dim" x1="280" y1="288" x2="280" y2="296"/>
+        <text x="150" y="299" text-anchor="middle" class="dimt">260 outer (10″ sleeve)</text>
+        <line class="dim" x1="20" y1="8" x2="150" y2="8"/><line class="dim" x1="20" y1="4" x2="20" y2="12"/><line class="dim" x1="150" y1="4" x2="150" y2="12"/>
+        <text x="85" y="6" text-anchor="middle" class="dimt">130 per leg</text>
+        <line class="dim" x1="292" y1="20" x2="292" y2="83"/><line class="dim" x1="288" y1="20" x2="296" y2="20"/><line class="dim" x1="288" y1="83" x2="296" y2="83"/>
+        <text x="288" y="94" class="dimt" text-anchor="end">63 rail + mat</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 1 · FRONT VIEW</span>
+      <h2>One part, printed four times</h2>
+      <p>Each corner piece is an L with 130 mm legs, so it fits the 180 × 180 mm bed with room to spare. Rotate the same part 90° four times to make the full frame. The red dashed lines are the seams.</p>
+      <ul>
+        <li>No left and right versions to keep track of, and one model to update in Onshape.</li>
+        <li>Seams fall at the middle of each side, exactly between tiles 3 and 4 on the textured outer walls.</li>
+        <li>Shading only tells the pieces apart in the drawing. All four are identical.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 330 190" role="img" aria-label="Inside view of a seam with a bow-tie key spanning the joint, and a close-up of the key's dimensions">
+        <!-- inside of front plate at a seam, seen from the back -->
+        <rect class="pA" x="10" y="30" width="110" height="80"/>
+        <rect class="pB" x="120" y="30" width="110" height="80"/>
+        <line class="seam" x1="120" y1="22" x2="120" y2="118"/>
+        <!-- rib/boss along the seam -->
+        <rect class="thin" x="90" y="50" width="60" height="40" rx="2"/>
+        <text x="92" y="46" class="dimt">raised boss, 6 mm thick</text>
+        <!-- bow-tie key spanning the seam -->
+        <polygon class="key" points="102,60 120,66 138,60 138,80 120,74 102,80"/>
+        <text x="120" y="128" text-anchor="middle" class="lab">key drops in from the back</text>
+        <text x="65" y="102" text-anchor="middle" class="lab">corner A</text>
+        <text x="175" y="102" text-anchor="middle" class="lab">next corner A</text>
+        <text x="10" y="18" class="lab">INSIDE FACE (from the back)</text>
+        <!-- key close-up -->
+        <polygon class="key" points="246,50 268,58 290,50 290,74 268,66 246,74"/>
+        <!-- dims on close-up (rotated key spans x 246..290, y 40..84 ) -->
+        <line class="dim" x1="246" y1="94" x2="290" y2="94"/><line class="dim" x1="246" y1="90" x2="246" y2="98"/><line class="dim" x1="290" y1="90" x2="290" y2="98"/>
+        <text x="268" y="104" text-anchor="middle" class="dimt">20 long</text>
+        <text x="268" y="44" text-anchor="middle" class="dimt">12 wide ends</text>
+        <text x="268" y="116" text-anchor="middle" class="dimt">6 waist, 5 tall</text>
+        <text x="268" y="128" text-anchor="middle" class="dimt">socket +0.15 each side</text>
+        <text x="268" y="30" text-anchor="middle" class="lab">KEY</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 2 · INSIDE THE SEAM</span>
+      <h2>Bow-tie keys hold each seam</h2>
+      <p>A bow-tie key is two dovetails back to back. Each corner piece carries half of the socket on the inside of the front plate, on a thickened boss so the socket has depth. The key presses in from the back and pulls the two pieces together, and the dovetail angle stops them from separating.</p>
+      <ul>
+        <li>Use two keys per seam: one on the front plate and one on the inside of the outer wall.</li>
+        <li>Nothing shows from the front or sides except a hairline seam.</li>
+        <li>Start with 0.15 mm clearance per side for a tight press fit in PLA on the A1 mini. Print a test pair first; go to 0.2 mm if it's too tight.</li>
+        <li>A drop of glue makes it permanent, or leave it dry so you can take the frame apart.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Cross-section through one side of the frame showing the front plate, outer wall, screen pocket, tile recess and back panel">
+        <!-- section: front at top, wall to the left. scale ~2.6 px/mm -->
+        <text x="10" y="14" class="lab">SECTION THROUGH ONE SIDE (front at top)</text>
+        <!-- front plate -->
+        <rect class="pA" x="30" y="30" width="240" height="8"/>
+        <!-- outer wall -->
+        <rect class="pA" x="30" y="30" width="8" height="125"/>
+        <!-- tile recess on outer face and tile -->
+        <rect x="24" y="50" width="6" height="90" class="key"/>
+        <text x="20" y="98" class="dimt" text-anchor="end">tile</text>
+        <!-- screen -->
+        <rect class="scr" x="190" y="38" width="80" height="6"/>
+        <text x="268" y="24" text-anchor="end" class="dimt">screen board in pocket</text>
+        <!-- screen retaining clip -->
+        <rect class="pB" x="180" y="44" width="14" height="10"/>
+        <text x="172" y="68" text-anchor="end" class="dimt">retaining clip</text>
+        <!-- back panel -->
+        <rect class="pB" x="38" y="149" width="232" height="6"/>
+        <text x="150" y="170" text-anchor="middle" class="dimt">back panel (2 halves) on heat-set inserts</text>
+        <!-- pi -->
+        <rect class="thin" x="90" y="120" width="60" height="22"/>
+        <text x="120" y="134" text-anchor="middle" class="dimt">Pi 5 + cooler</text>
+        <!-- dims -->
+        <line class="dim" x1="282" y1="30" x2="282" y2="155"/><line class="dim" x1="278" y1="30" x2="286" y2="30"/><line class="dim" x1="278" y1="155" x2="286" y2="155"/>
+        <text x="290" y="96" class="dimt" transform="rotate(90 290 96)" text-anchor="middle">45 depth</text>
+        <line class="dim" x1="30" y1="22" x2="38" y2="22"/><text x="42" y="25" class="dimt">3 wall</text>
+        <line class="dim" x1="30" y1="185" x2="190" y2="185"/><line class="dim" x1="30" y1="181" x2="30" y2="189"/><line class="dim" x1="190" y1="181" x2="190" y2="189"/>
+        <text x="110" y="196" text-anchor="middle" class="dimt">63 rail + mat to window edge</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 3 · CROSS-SECTION</span>
+      <h2>What one side looks like inside</h2>
+      <ul>
+        <li><b>Front plate and outer wall</b> are 3 mm thick, which is solid in PLA at this size.</li>
+        <li><b>Screen pocket:</b> a recess behind the window sized to the screen's board plus 0.5 mm. Printed clips hold it from behind. Measure the actual screen before finalizing.</li>
+        <li><b>Textured tiles</b> sit in a shallow recess on each outer wall (see Fig 4).</li>
+        <li><b>Back panel</b> is two 254 × 127 mm halves, screwed into heat-set inserts in the corners. One half carries the Pi and the wall cleat.</li>
+        <li>The front plate can be one color, or switch filament at the mat layer for a white mat inside a charcoal rail. The A1 mini's AMS lite can do that automatically.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 110" role="img" aria-label="Outer wall of one side with six tile recesses and the seam falling between tiles three and four">
+        <text x="10" y="14" class="lab">OUTER WALL OF ONE SIDE (260 × 45)</text>
+        <rect class="pA" x="20" y="30" width="260" height="45"/>
+        <g>
+          <rect class="tilefill" x="23.3" y="32.5" width="40" height="40"/><rect class="tile" x="23.3" y="32.5" width="40" height="40"/>
+          <rect class="tilefill" x="66.6" y="32.5" width="40" height="40"/><rect class="tile" x="66.6" y="32.5" width="40" height="40"/>
+          <rect class="tilefill" x="109.9" y="32.5" width="40" height="40"/><rect class="tile" x="109.9" y="32.5" width="40" height="40"/>
+          <rect class="tilefill" x="153.2" y="32.5" width="40" height="40"/><rect class="tile" x="153.2" y="32.5" width="40" height="40"/>
+          <rect class="tilefill" x="196.5" y="32.5" width="40" height="40"/><rect class="tile" x="196.5" y="32.5" width="40" height="40"/>
+          <rect class="tilefill" x="239.8" y="32.5" width="37" height="40" style="display:none"/>
+        </g>
+        <line class="seam" x1="151.6" y1="24" x2="151.6" y2="81"/>
+        <text x="151.6" y="92" text-anchor="middle" class="dimt">seam between tiles 3 and 4</text>
+        <text x="43" y="56" text-anchor="middle">1</text><text x="86.6" y="56" text-anchor="middle">2</text><text x="129.9" y="56" text-anchor="middle">3</text>
+        <text x="173.2" y="56" text-anchor="middle">4</text><text x="216.5" y="56" text-anchor="middle">5</text><text x="258" y="56" text-anchor="middle" class="dimt">6</text>
+        <rect class="tilefill" x="239.8" y="32.5" width="38" height="40"/><rect class="tile" x="239.8" y="32.5" width="38" height="40"/>
+        <text x="150" y="106" text-anchor="middle" class="dimt">6 tiles ≈ 40 × 40 mm, 3.3 mm gaps</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 4 · SIDE TEXTURE</span>
+      <h2>Tiles print separately and press in</h2>
+      <p>The sand-pattern tiles are small separate prints, about 40 × 40 × 2 mm with roughly 1 mm of raised pattern, set into shallow recesses on the outer walls.</p>
+      <ul>
+        <li>Printed flat with the pattern facing up, they get the sharpest detail the A1 mini can produce, much better than texturing a wall printed on its side.</li>
+        <li>The four corner pieces stay identical while each side carries a different song.</li>
+        <li>Tiles are swappable: change the songs later without reprinting the frame.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <div class="divider"><span class="no">Layout 2 · recommended for the prototype</span><h2>Corner blocks with hidden screws</h2><p>Four straight rails and four corner blocks. Every part fits either printer, the rails print fast and true, and the joints become the natural edges of the corners.</p></div>
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Front view of the frame made of four straight rails and four corner blocks with sand-pattern medallions">
+        <rect class="pA" x="83" y="20" width="134" height="63"/><rect class="pA" x="83" y="217" width="134" height="63"/>
+        <rect class="pB" x="20" y="83" width="63" height="134"/><rect class="pB" x="217" y="83" width="63" height="134"/>
+        <rect class="pC" x="20" y="20" width="63" height="63"/><rect class="pC" x="217" y="20" width="63" height="63"/>
+        <rect class="pC" x="217" y="217" width="63" height="63"/><rect class="pC" x="20" y="217" width="63" height="63"/>
+        <path class="med" d="M35.8,75.0 L35.3,71.6 L33.9,69.2 L31.5,67.7 L28.0,67.2 M75.0,67.2 L71.6,67.7 L69.2,69.1 L67.7,71.5 L67.2,75.0 M28.0,35.8 L31.4,35.3 L33.8,33.9 L35.3,31.5 L35.8,28.0 M67.2,28.0 L67.7,31.4 L69.1,33.8 L71.5,35.3 L75.0,35.8 M51.4,74.9 L74.9,51.6 L51.6,28.1 L28.1,51.4 L51.4,74.9 M49.7,59.2 L47.8,58.7 L46.4,58.0 L45.3,57.1 L44.5,55.8 L43.9,54.0 L43.7,51.9 L44.3,47.8 L45.7,45.5 L48.1,44.2 L51.6,43.7 L55.2,44.3 L57.5,45.7 L58.8,48.1 L59.3,51.6 L58.7,55.2 L57.5,57.2 L55.6,58.6 L52.8,59.3 L49.7,59.2 M232.8,75.0 L232.3,71.6 L230.9,69.2 L228.5,67.7 L225.0,67.2 M272.0,67.2 L268.6,67.7 L266.2,69.1 L264.7,71.5 L264.2,75.0 M225.0,35.8 L228.4,35.3 L230.8,33.9 L232.3,31.5 L232.8,28.0 M264.2,28.0 L264.7,31.4 L266.1,33.8 L268.5,35.3 L272.0,35.8 M248.4,74.9 L271.9,51.6 L248.6,28.1 L225.1,51.4 L248.4,74.9 M246.7,59.2 L244.8,58.7 L243.4,58.0 L242.3,57.1 L241.5,55.8 L240.9,54.0 L240.7,51.9 L241.3,47.8 L242.7,45.5 L245.1,44.2 L248.6,43.7 L252.2,44.3 L254.5,45.7 L255.8,48.1 L256.3,51.6 L255.7,55.2 L254.5,57.2 L252.6,58.6 L249.8,59.3 L246.7,59.2 M232.8,272.0 L232.3,268.6 L230.9,266.2 L228.5,264.7 L225.0,264.2 M272.0,264.2 L268.6,264.7 L266.2,266.1 L264.7,268.5 L264.2,272.0 M225.0,232.8 L228.4,232.3 L230.8,230.9 L232.3,228.5 L232.8,225.0 M264.2,225.0 L264.7,228.4 L266.1,230.8 L268.5,232.3 L272.0,232.8 M248.4,271.9 L271.9,248.6 L248.6,225.1 L225.1,248.4 L248.4,271.9 M246.7,256.2 L244.8,255.7 L243.4,255.0 L242.3,254.1 L241.5,252.8 L240.9,251.0 L240.7,248.9 L241.3,244.8 L242.7,242.5 L245.1,241.2 L248.6,240.7 L252.2,241.3 L254.5,242.7 L255.8,245.1 L256.3,248.6 L255.7,252.2 L254.5,254.2 L252.6,255.6 L249.8,256.3 L246.7,256.2 M35.8,272.0 L35.3,268.6 L33.9,266.2 L31.5,264.7 L28.0,264.2 M75.0,264.2 L71.6,264.7 L69.2,266.1 L67.7,268.5 L67.2,272.0 M28.0,232.8 L31.4,232.3 L33.8,230.9 L35.3,228.5 L35.8,225.0 M67.2,225.0 L67.7,228.4 L69.1,230.8 L71.5,232.3 L75.0,232.8 M51.4,271.9 L74.9,248.6 L51.6,225.1 L28.1,248.4 L51.4,271.9 M49.7,256.2 L47.8,255.7 L46.4,255.0 L45.3,254.1 L44.5,252.8 L43.9,251.0 L43.7,248.9 L44.3,244.8 L45.7,242.5 L48.1,241.2 L51.6,240.7 L55.2,241.3 L57.5,242.7 L58.8,245.1 L59.3,248.6 L58.7,252.2 L57.5,254.2 L55.6,255.6 L52.8,256.3 L49.7,256.2"/>
+        <line class="groove" x1="127.7" y1="22" x2="127.7" y2="81"/> <line class="groove" x1="127.7" y1="219" x2="127.7" y2="278"/> <line class="groove" x1="172.3" y1="22" x2="172.3" y2="81"/> <line class="groove" x1="172.3" y1="219" x2="172.3" y2="278"/> <line class="groove" x1="22" y1="127.7" x2="81" y2="127.7"/> <line class="groove" x1="219" y1="127.7" x2="278" y2="127.7"/> <line class="groove" x1="22" y1="172.3" x2="81" y2="172.3"/> <line class="groove" x1="219" y1="172.3" x2="278" y2="172.3"/>
+        <rect class="scr" x="83" y="83" width="134" height="134"/>
+        <text x="150" y="153" text-anchor="middle" style="fill:#e8e1cf">screen window 134</text>
+        <line class="dim" x1="20" y1="292" x2="83" y2="292"/><line class="dim" x1="20" y1="288" x2="20" y2="296"/><line class="dim" x1="83" y1="288" x2="83" y2="296"/>
+        <text x="51.5" y="299" text-anchor="middle" class="dimt">63 corner</text>
+        <line class="dim" x1="83" y1="292" x2="217" y2="292"/><line class="dim" x1="217" y1="288" x2="217" y2="296"/>
+        <text x="150" y="299" text-anchor="middle" class="dimt">134 rail = window width</text>
+        <text x="150" y="12" text-anchor="middle" class="dimt">thin lines on the rails: decorative grooves</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 5 · FRONT VIEW</span>
+      <h2>Rails span the window, corners carry the art</h2>
+      <p>Each rail is exactly as long as the window (134 mm), so its ends line up with the window edges and the seams read as deliberate lines, not cuts.</p>
+      <ul>
+        <li><b>Corner blocks</b> (63 × 63 × 45 mm) each carry a small raised sand-pattern medallion on the front and outer faces. Print them in a contrasting color for a gallery-frame look.</li>
+        <li><b>Rails</b> are two identical pairs (top/bottom, left/right). They print flat and straight on either printer.</li>
+        <li><b>Decorative grooves</b> at each tile boundary run across the rails, matching the side tiles (Fig 6).</li>
+        <li>Parts: 4 corners, 4 rails, 12 side tiles, 2 back-panel halves.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 195" role="img" aria-label="Back view of a corner joint with a hidden screw tab, and side elevation showing corner faces and three tiles per rail">
+        <text x="10" y="14" class="lab">CORNER JOINT, SEEN FROM THE BACK</text>
+        <rect class="pC" x="20" y="26" width="63" height="63"/>
+        <rect class="pA" x="83" y="26" width="150" height="63"/>
+        <path class="thin" d="M233,22 l6,6 l-6,6 l6,6 l-6,6" />
+        <rect class="tab" x="72" y="40" width="34" height="34" rx="2"/>
+        <circle cx="96" cy="57" r="6" class="thin" style="stroke-dasharray:2 2"/>
+        <circle cx="96" cy="57" r="2.6" class="key"/>
+        <line class="seam" x1="83" y1="20" x2="83" y2="95"/>
+        <text x="110" y="52" class="dimt">tab on the corner block</text>
+        <text x="110" y="62" class="dimt">M3 screw into heat-set</text>
+        <text x="110" y="72" class="dimt">insert in the rail</text>
+        <text x="51.5" y="102" text-anchor="middle" class="dimt">corner block</text>
+        <text x="138" y="102" text-anchor="middle" class="dimt">rail</text>
+        <text x="10" y="124" class="lab">OUTER SIDE (260 × 45)</text>
+        <rect class="pC" x="20" y="130" width="63" height="45"/><rect class="pC" x="217" y="130" width="63" height="45"/>
+        <rect class="pA" x="83" y="130" width="134" height="45"/>
+        <rect class="tilefill" x="84.7" y="132.5" width="41.3" height="40"/><rect class="tile" x="84.7" y="132.5" width="41.3" height="40"/><rect class="tilefill" x="129.4" y="132.5" width="41.3" height="40"/><rect class="tile" x="129.4" y="132.5" width="41.3" height="40"/><rect class="tilefill" x="174.0" y="132.5" width="41.3" height="40"/><rect class="tile" x="174.0" y="132.5" width="41.3" height="40"/>
+        <path class="med" d="M39.2,173.0 L39.2,168.9 L35.1,168.9 L35.1,164.8 L31.0,164.8 M72.0,164.8 L67.9,164.8 L67.9,168.9 L63.8,168.9 L63.8,173.0 M31.0,140.2 L35.1,140.2 L35.1,136.1 L39.2,136.1 L39.2,132.0 M63.8,132.0 L63.8,136.1 L67.9,136.1 L67.9,140.2 L72.0,140.2 M51.5,173.0 L72.0,152.5 L51.5,132.0 L31.0,152.5 L51.5,173.0 M51.5,160.7 L47.4,160.7 L47.4,156.6 L47.4,156.6 L47.4,156.6 L43.3,156.6 L43.3,152.5 L43.3,148.4 L47.4,148.4 L47.4,144.3 L51.5,144.3 L55.6,144.3 L55.6,148.4 L59.7,148.4 L59.7,152.5 L59.7,156.6 L55.6,156.6 L55.6,160.7 L51.5,160.7 L51.5,160.7"/><path class="med" d="M236.2,173.0 L236.2,168.9 L232.1,168.9 L232.1,164.8 L228.0,164.8 M269.0,164.8 L264.9,164.8 L264.9,168.9 L260.8,168.9 L260.8,173.0 M228.0,140.2 L232.1,140.2 L232.1,136.1 L236.2,136.1 L236.2,132.0 M260.8,132.0 L260.8,136.1 L264.9,136.1 L264.9,140.2 L269.0,140.2 M248.5,173.0 L269.0,152.5 L248.5,132.0 L228.0,152.5 L248.5,173.0 M248.5,160.7 L244.4,160.7 L244.4,156.6 L244.4,156.6 L244.4,156.6 L240.3,156.6 L240.3,152.5 L240.3,148.4 L244.4,148.4 L244.4,144.3 L248.5,144.3 L252.6,144.3 L252.6,148.4 L256.7,148.4 L256.7,152.5 L256.7,156.6 L252.6,156.6 L252.6,160.7 L248.5,160.7 L248.5,160.7"/>
+        <line class="seam" x1="83" y1="126" x2="83" y2="179"/><line class="seam" x1="217" y1="126" x2="217" y2="179"/>
+        <text x="150" y="190" text-anchor="middle" class="dimt">medallion · 3 song tiles · medallion</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 6 · JOINT AND SIDE</span>
+      <h2>Screws you never see</h2>
+      <ul>
+        <li>Each corner block has two internal tabs, one under each rail it meets. An M3 screw goes through the tab into a heat-set insert in the rail.</li>
+        <li>Works at either printer's accuracy, since the screw pulls the joint tight. A 0.3 mm gap in the tab hole is fine.</li>
+        <li>Unscrew to take the frame apart, swap a rail, or replace the screen.</li>
+        <li>On the sides, the corner faces carry medallions and each rail holds three song tiles, so the seams fall where the corner color changes.</li>
+        <li>Hardware: 8 M3 × 8 mm screws and 8 M3 heat-set inserts for the frame, plus 4 of each for the back panel.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"><span class="no">Layout 3 · signature version</span><h2>Cut along a sand line</h2><p>The frame splits wherever the sand pattern's own lines cross the rails, so the joints are part of the artwork.</p></div>
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Front view of the frame split into four pieces along curved sand lines, with the rest of the pattern engraved as grooves">
+        <path class="pA" d="M20.0,150.6 L58.6,150.6 L59.3,150.3 L60.1,142.1 L61.2,136.5 L62.9,130.9 L65.4,125.8 L68.5,121.1 L72.7,116.4 L77.3,112.5 L83.0,108.6 L83.0,217.0 L191.4,217.0 L187.5,222.7 L183.6,227.3 L178.9,231.5 L174.2,234.6 L169.1,237.1 L163.5,238.8 L157.9,239.9 L149.7,240.7 L149.3,241.4 L149.3,280.0 L20.0,280.0 L20.0,150.6 Z"/>
+<path class="pB" d="M280.0,280.0 L150.6,280.0 L150.6,241.7 L157.2,241.3 L163.8,240.1 L169.6,238.3 L175.3,235.5 L180.1,232.2 L185.0,227.8 L189.2,222.7 L192.8,217.0 L217.0,217.0 L217.0,108.6 L222.7,112.5 L227.3,116.4 L231.5,121.1 L234.6,125.8 L237.1,130.9 L238.8,136.5 L239.9,142.1 L240.7,150.3 L241.4,150.6 L280.0,150.6 L280.0,280.0 Z"/>
+<path class="pA" d="M280.0,20.0 L280.0,149.4 L241.7,149.4 L241.3,142.8 L240.1,136.2 L238.3,130.4 L235.5,124.7 L232.2,119.9 L227.8,115.0 L222.7,110.8 L217.0,107.2 L217.0,83.0 L192.8,83.0 L189.2,77.3 L185.0,72.2 L180.1,67.8 L175.3,64.5 L169.6,61.7 L163.8,59.9 L157.2,58.7 L150.6,58.3 L150.6,20.0 L280.0,20.0 Z"/>
+<path class="pB" d="M20.0,20.0 L149.3,20.0 L149.3,58.6 L149.7,59.3 L157.9,60.1 L163.5,61.2 L169.1,62.9 L174.2,65.4 L178.9,68.5 L183.6,72.7 L187.5,77.3 L191.4,83.0 L83.0,83.0 L83.0,107.2 L77.3,110.8 L72.2,115.0 L67.8,119.9 L64.5,124.7 L61.7,130.4 L59.9,136.2 L58.7,142.8 L58.3,149.4 L20.0,149.4 L20.0,20.0 Z"/>
+        <path class="groove" d="M41.7,279.5 L40.9,267.0 L40.0,263.6 L38.7,261.5 L36.5,260.1 L33.0,259.1 L20.5,258.3 M128.3,279.5 L127.8,276.5 L126.2,273.1 L120.4,266.5 L112.9,261.4 L98.6,254.3 L93.8,250.7 L90.3,246.2 L82.5,232.7 L77.1,225.7 L68.6,218.3 L53.8,209.7 L49.5,206.4 L45.7,201.4 L38.6,187.1 L33.5,179.6 L26.9,173.8 L23.5,172.2 L20.5,171.7 M171.7,279.5 L172.2,276.5 L173.8,273.1 L179.6,266.5 L187.1,261.4 L201.4,254.3 L206.2,250.7 L209.7,246.2 L217.5,232.7 L222.9,225.7 L231.4,218.3 L246.2,209.7 L250.5,206.4 L254.3,201.4 L261.4,187.1 L266.5,179.6 L273.1,173.8 L276.5,172.2 L279.5,171.7 M258.3,279.5 L259.1,267.0 L260.1,263.5 L261.5,261.3 L263.6,260.0 L267.0,259.1 L279.5,258.3 M20.5,215.0 L26.1,215.5 L30.9,216.7 L34.5,218.8 L37.3,221.8 L40.4,230.1 L43.8,249.6 L46.0,254.0 L50.4,256.2 L69.9,259.6 L78.2,262.7 L81.2,265.5 L83.3,269.1 L84.5,273.9 L85.0,279.5 M279.5,215.0 L273.9,215.5 L269.1,216.7 L265.5,218.8 L262.7,221.8 L259.6,230.1 L256.2,249.6 L254.0,254.0 L249.6,256.2 L230.1,259.6 L221.8,262.7 L218.8,265.5 L216.7,269.1 L215.5,273.9 L215.0,279.5 M20.5,150.0 L59.0,149.8 L60.4,136.8 L62.3,130.7 L64.8,125.5 L68.0,120.7 L72.1,116.1 L82.5,108.2 M108.2,82.5 L116.1,72.1 L120.7,68.0 L125.5,64.8 L130.7,62.3 L136.8,60.4 L149.8,59.0 L150.0,82.5 M82.5,150.0 L59.0,150.2 L60.4,163.2 L62.3,169.3 L64.8,174.5 L68.0,179.3 L72.1,183.9 L82.5,191.8 M108.2,217.5 L116.1,227.9 L120.7,232.0 L125.5,235.2 L130.7,237.7 L136.8,239.6 L149.8,241.0 L150.0,217.5 M217.5,150.0 L241.0,150.2 L239.6,163.2 L237.7,169.3 L235.2,174.5 L232.0,179.3 L227.9,183.9 L217.5,191.8 M191.8,217.5 L183.9,227.9 L179.3,232.0 L174.5,235.2 L169.3,237.7 L163.2,239.6 L150.2,241.0 L150.0,279.5 M279.5,150.0 L241.0,149.8 L239.6,136.8 L237.7,130.7 L235.2,125.5 L232.0,120.7 L227.9,116.1 L217.5,108.2 M191.8,82.5 L183.9,72.1 L179.3,68.0 L174.5,64.8 L169.3,62.3 L163.2,60.4 L150.2,59.0 L150.0,20.5 M20.5,85.0 L26.1,84.5 L30.9,83.3 L34.5,81.2 L37.3,78.2 L40.4,69.9 L43.8,50.4 L46.0,46.0 L50.4,43.8 L69.9,40.4 L78.2,37.3 L81.2,34.5 L83.3,30.9 L84.5,26.1 L85.0,20.5 M279.5,85.0 L273.9,84.5 L269.1,83.3 L265.5,81.2 L262.7,78.2 L259.6,69.9 L256.2,50.4 L254.0,46.0 L249.6,43.8 L230.1,40.4 L221.8,37.3 L218.8,34.5 L216.7,30.9 L215.5,26.1 L215.0,20.5 M41.7,20.5 L40.9,33.0 L40.0,36.4 L38.7,38.5 L36.5,39.9 L33.0,40.9 L20.5,41.7 M128.3,20.5 L127.8,23.5 L126.2,26.9 L120.4,33.5 L112.9,38.6 L98.6,45.7 L93.8,49.3 L90.3,53.8 L82.5,67.3 L77.1,74.3 L68.6,81.7 L53.8,90.3 L49.5,93.6 L45.7,98.6 L38.6,112.9 L33.5,120.4 L26.9,126.2 L23.5,127.8 L20.5,128.3 M171.7,20.5 L172.2,23.5 L173.8,26.9 L179.6,33.5 L187.1,38.6 L201.4,45.7 L206.2,49.3 L209.7,53.8 L217.5,67.3 L222.9,74.3 L231.4,81.7 L246.2,90.3 L250.5,93.6 L254.3,98.6 L261.4,112.9 L266.5,120.4 L273.1,126.2 L276.5,127.8 L279.5,128.3 M258.3,20.5 L259.1,33.0 L260.0,36.4 L261.3,38.5 L263.5,39.9 L267.0,40.9 L279.5,41.7"/>
+        <path class="seamc" d="M20.0,150.0 L59.0,149.8 L59.4,142.8 L60.5,136.3 L62.3,130.7 L65.0,125.0 L68.3,120.3 L72.5,115.6 L83.0,107.8"/>
+<path class="seamc" d="M192.2,217.0 L184.4,227.5 L179.7,231.7 L175.0,235.0 L169.3,237.7 L163.7,239.5 L157.2,240.6 L150.2,241.0 L150.0,280.0"/>
+<path class="seamc" d="M280.0,150.0 L241.0,149.8 L240.6,142.8 L239.5,136.3 L237.7,130.7 L235.0,125.0 L231.7,120.3 L227.5,115.6 L217.0,107.8"/>
+<path class="seamc" d="M192.2,83.0 L184.4,72.5 L179.7,68.3 L175.0,65.0 L169.3,62.3 L163.7,60.5 L157.2,59.4 L150.2,59.0 L150.0,20.0"/>
+        <rect class="scr" x="83" y="83" width="134" height="134"/>
+        <text x="150" y="153" text-anchor="middle" style="fill:#e8e1cf">screen window 134</text>
+        <text x="150" y="296" text-anchor="middle" class="dimt">red: joints · thin: engraved sand lines</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 7 · FRONT VIEW</span>
+      <h2>The seams are sand lines</h2>
+      <p>This is a real Chladni pattern (plate mode 5, 7), computed the same way Sand Score draws them. Its sand lines are engraved into the front rails, and four of them are actual cuts. A viewer can't tell which lines are joints.</p>
+      <ul>
+        <li>The curves turn as they cross the rail, so the pieces hook into each other and can't slide apart sideways.</li>
+        <li>Hidden screw tabs behind each joint (as in Fig 6) still do the real holding.</li>
+        <li>Each pattern gives different seams. A frame could be cut from the pattern of the song it was made for.</li>
+        <li>Harder to model by hand. I can export the cut lines and grooves as a DXF for an Onshape sketch.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <div class="divider"><span class="no">Inside the frame</span><h2>Layout, cords, airflow and how everything stays put</h2><p>Drawn for Layout 2 (corner blocks). Two changes from earlier sheets: the frame gets 5 mm deeper (50 mm) so the Pi fits behind the screen with room for air, and the back cover splits into four squares so every part fits both printers.</p></div>
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Back view of the frame with the cover removed, showing the screen, carrier plate, Raspberry Pi, cable routes and airflow">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--air)"/></marker></defs>
+        <rect class="pA" x="20" y="20" width="260" height="260"/>
+        <rect class="pC" x="20" y="20" width="63" height="63"/><rect class="pC" x="217" y="20" width="63" height="63"/>
+        <rect class="pC" x="20" y="217" width="63" height="63"/><rect class="pC" x="217" y="217" width="63" height="63"/>
+        <rect x="20" y="20" width="260" height="260" style="fill:none;stroke:var(--fg);stroke-width:3"/>
+        <!-- vents in back cover, top and bottom -->
+        <rect class="vent" x="88" y="25" width="124" height="7" rx="2"/><rect class="vent" x="88" y="268" width="124" height="7" rx="2"/>
+        <!-- screen board -->
+        <rect class="scr" x="76" y="79" width="148" height="142.6"/>
+        <text x="150" y="98" text-anchor="middle" style="fill:#e8e1cf">back of screen</text>
+        <!-- carrier plate -->
+        <rect class="carrier" x="70" y="73" width="160" height="154" rx="3"/>
+        <circle class="boss" cx="70" cy="73" r="4"/><circle class="boss" cx="230" cy="73" r="4"/><circle class="boss" cx="70" cy="227" r="4"/><circle class="boss" cx="230" cy="227" r="4"/>
+        <circle class="boss" cx="150" cy="128" r="4"/>
+        <text x="158" y="131" class="dimt" style="fill:#e8e1cf">center post</text>
+        <!-- screen ports (assumed) -->
+        <rect x="84" y="204" width="14" height="8" style="fill:var(--surface);stroke:var(--fg);stroke-width:.6"/>
+        <!-- pi -->
+        <rect class="pi" x="107.5" y="158" width="85" height="56" rx="3"/>
+        <circle cx="150" cy="182" r="11" style="fill:none;stroke:var(--surface);stroke-width:1"/>
+        <text x="150" y="203" text-anchor="middle" style="fill:#fff">Pi 5</text>
+        <rect x="115" y="212" width="8" height="4" class="boss"/><rect x="129" y="212" width="6" height="4" class="boss"/>
+        <rect x="189" y="190" width="5" height="18" class="boss"/>
+        <!-- cables -->
+        <path class="cab" d="M132,216 L132,236 Q132,242 126,242 L97,242 Q91,242 91,236 L91,212"/>
+        <path class="cab" d="M194,195 L203,195 Q207,195 207,199 L207,246 Q207,250 203,250 L99,250 Q95,250 95,246 L95,212" style="stroke-dasharray:4 2"/>
+        <path class="cabp" d="M150,280 L150,262 Q150,258 146,258 L123,258 Q119,258 119,254 L119,216"/>
+        <path class="cab" d="M194,204 L236,236" style="stroke-dasharray:1 3"/>
+        <rect x="234" y="234" width="16" height="8" rx="2" class="boss" transform="rotate(38 242 238)"/>
+        <!-- airflow -->
+        <path class="air" d="M110,266 C112,240 104,222 100,200"/>
+        <path class="air" d="M190,266 C190,246 200,232 212,210"/>
+        <path class="air" d="M150,236 L150,222"/>
+        <path class="air" d="M150,96 L150,40" style="opacity:.7"/>
+        <path class="air" d="M100,120 C98,90 104,60 108,38"/><path class="air" d="M200,120 C202,90 196,60 192,38"/>
+        <!-- keyholes and bumpers -->
+        <g style="fill:var(--surface);stroke:var(--fg);stroke-width:.8">
+          <circle cx="51.5" cy="44" r="4"/><rect x="49.5" y="44" width="4" height="10"/>
+          <circle cx="248.5" cy="44" r="4"/><rect x="246.5" y="44" width="4" height="10"/>
+          <circle cx="51.5" cy="256" r="6"/><circle cx="248.5" cy="256" r="6"/>
+        </g>
+        <text x="51.5" y="68" text-anchor="middle" class="dimt" style="fill:#e8e1cf">keyhole</text>
+        <text x="248.5" y="68" text-anchor="middle" class="dimt" style="fill:#e8e1cf">keyhole</text>
+        <text x="51.5" y="273" text-anchor="middle" class="dimt" style="fill:#e8e1cf">bumper</text>
+        <text x="263" y="230" text-anchor="middle" class="dimt" style="fill:#e8e1cf">mic</text>
+        <text x="150" y="12" text-anchor="middle" class="dimt">TOP · exhaust slots</text>
+        <text x="150" y="295" text-anchor="middle" class="dimt">BOTTOM · intake slots · power cord exits here</text>
+      </svg>
+      <div class="legend"><span><i style="background:var(--key)"></i>power in</span><span><i style="background:var(--cable)"></i>HDMI ribbon (solid), screen power (dashed), mic (dotted)</span><span><i style="background:var(--air)"></i>airflow</span><span><i style="background:var(--accent)"></i>carrier plate</span></div>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 8 · BACK VIEW, COVER OFF</span>
+      <h2>Pi behind the screen, ports facing down</h2>
+      <ul>
+        <li><b>Hang it so the Pi's port edge faces the floor.</b> The Pi 5 has its power and video ports on one long edge. Facing down, the plugs sit in the open band below the screen with room to bend, and the power cord can drop straight out the bottom.</li>
+        <li><b>Power cord:</b> exits through a notch at the bottom center of the back cover and runs straight down the wall, hidden behind the frame until it clears the bottom edge.</li>
+        <li><b>Video:</b> a flat, flexible ribbon-style HDMI cable (micro-HDMI to mini-HDMI, sold for drone cameras) loops from the Pi to the screen. A normal round cable is too stiff for this space.</li>
+        <li><b>Screen power:</b> short right-angle USB-A to USB-C from the Pi, so only one cord leaves the frame.</li>
+        <li><b>Microphone:</b> a small USB mic on a short extension, sitting behind the bottom corner block. The medallion's sand lines are cut through as its grille.</li>
+        <li><b>Screen ports:</b> drawn at the lower left as a placeholder. Confirm where they are on the actual board before routing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Side section through the frame on the wall, showing the layers from front to back and the chimney airflow behind">
+        <text x="10" y="12" class="lab">SIDE SECTION ON THE WALL (front at left)</text>
+        <!-- wall -->
+        <line class="wallh" x1="232" y1="16" x2="232" y2="196"/>
+        <text x="238" y="106" class="dimt">wall</text>
+        <!-- frame outline: front 40, back 190 (50 mm x 3) ; height 260 x 0.6 => 22..178 -->
+        <rect class="pC" x="40" y="22" width="150" height="10"/><rect class="pC" x="40" y="168" width="150" height="10"/>
+        <rect class="pA" x="40" y="32" width="9" height="136"/>
+        <!-- screen -->
+        <rect class="scr" x="49" y="57" width="34" height="86"/>
+        <!-- carrier -->
+        <rect x="83" y="54" width="9" height="92" style="fill:var(--accent);opacity:.8"/>
+        <!-- pi with standoffs -->
+        <rect x="92" y="118" width="15" height="3" class="boss"/><rect x="92" y="140" width="15" height="3" class="boss"/>
+        <rect class="pi" x="107" y="114" width="5" height="34"/>
+        <rect x="112" y="118" width="40" height="26" style="fill:var(--pi);opacity:.45;stroke:var(--fg);stroke-width:.6"/>
+        <text x="132" y="110" text-anchor="middle" class="dimt">Pi 5: ports, fan</text>
+        <!-- back cover with slots near top and bottom -->
+        <rect class="pB" x="181" y="40" width="9" height="120"/>
+        <rect class="vent" x="181" y="32" width="9" height="8"/><rect class="vent" x="181" y="160" width="9" height="8"/>
+        <!-- bumper + keyhole -->
+        <rect x="190" y="160" width="42" height="10" class="boss"/>
+        <rect x="190" y="46" width="42" height="6" class="boss"/>
+        <text x="208" y="110" text-anchor="middle" class="dimt" transform="rotate(-90 208 110)">8 mm air gap</text>
+        <!-- airflow -->
+        <path class="air" d="M160,192 C160,182 160,176 160,168 L160,150"/>
+        <path class="air" d="M150,100 C150,70 156,46 172,38 L186,37"/>
+        <path class="air" d="M222,192 L222,24"/>
+        <path class="air" d="M150,10 L150,8" style="display:none"/>
+        <!-- labels -->
+        <text x="44" y="190" class="dimt">front</text>
+        <text x="66" y="156" text-anchor="middle" class="dimt">screen</text>
+        <text x="96" y="64" class="dimt">carrier</text>
+        <text x="176" y="156" text-anchor="end" class="dimt">back cover</text>
+        <line class="dim" x1="40" y1="196" x2="190" y2="196"/><line class="dim" x1="40" y1="192" x2="40" y2="199"/><line class="dim" x1="190" y1="192" x2="190" y2="199"/>
+        <text x="115" y="194" text-anchor="middle" class="dimt">50 deep</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 9 · SIDE SECTION</span>
+      <h2>A chimney for cooling</h2>
+      <p>Warm air rises, so the frame breathes in at the bottom and out at the top. The Pi sits low, where incoming air is coolest, and its fan pushes heat up and out.</p>
+      <ul>
+        <li><b>Intake:</b> slots along the bottom edge of the back cover, plus the 3.3 mm gaps between the bottom tiles opened up as slots. The vents hide in the artwork.</li>
+        <li><b>Exhaust:</b> the same at the top.</li>
+        <li><b>Wall gap:</b> bumpers hold the frame 8 mm off the wall, so air also rises behind the cover like a chimney.</li>
+        <li><b>Load:</b> about 6–8 W total (Pi running a web page plus the screen), well within what passive slots and the Pi's own fan can handle.</li>
+        <li><b>Depth:</b> 50 mm gives roughly 9 mm of air between the Pi's tallest parts and the cover.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="params">
+    <h2>How each part is held in place</h2>
+    <p>Everything screws into heat-set inserts, so the frame can be opened and every part replaced. Nothing presses on the screen glass.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Part</th><th>Held by</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Screen</td><td class="n">Sits face-down in a pocket on the inside of the front plate, on 1 mm foam tape. The carrier plate presses on its metal back through four soft pads (TPU or foam).</td><td class="n">Even, gentle pressure; no clips touching the glass edges</td></tr>
+        <tr><td>Carrier plate</td><td class="n">An open printed frame (about 160 × 154 mm) with four tabs, each screwed with M3 into a heat-set insert in a boss on the rails</td><td class="n">One part holds the screen and serves as the mounting deck for everything else. Fits both printers</td></tr>
+        <tr><td>Raspberry Pi 5</td><td class="n">Four M2.5 screws into M2.5 heat-set inserts in 5 mm standoffs on the carrier (58 × 49 mm hole pattern)</td><td class="n">Standard mounting; Pi lifts out with four screws</td></tr>
+        <tr><td>Cables</td><td class="n">Printed clips and zip-tie slots molded into the carrier, with a short service loop on each cable</td><td class="n">Nothing rattles, and the cover comes off without unplugging anything</td></tr>
+        <tr><td>Power cord</td><td class="n">Strain-relief clamp on the carrier just inside the bottom notch</td><td class="n">A tug on the cord never pulls on the Pi's port</td></tr>
+        <tr><td>Microphone</td><td class="n">Snap-in holder behind the bottom-right corner block, facing the medallion grille</td><td class="n">Hears the room without a visible hole</td></tr>
+        <tr><td>Back cover</td><td class="n">Four 127 mm squares. Each screws into its corner block at the outer corner, and all four share one screw into the center post, under a round cap (a good spot for a small medallion)</td><td class="n">Every piece fits both printers; five screws to open</td></tr>
+        <tr><td>Side tiles</td><td class="n">Press-fit into recesses, with a drop of glue</td><td class="n">Swappable if you skip the glue</td></tr>
+        <tr><td>Whole frame on the wall</td><td class="n">Keyhole slots in the backs of the top corner blocks over two screws, plus two bumpers at the bottom corners</td><td class="n">Weight goes into the strongest parts, and the bumpers keep it level and set the air gap</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+
+  <div class="divider"><span class="no">Connections</span><h2>The center post and the corner connection points</h2><p>The four corner blocks are the structural nodes of the frame: the rails, the carrier plate and the back cover all screw into them. The center post adds one more fixing point in the middle, where the four back-cover squares meet.</p></div>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 330 215" role="img" aria-label="Side section through the center post, from the carrier plate to the back cover cap">
+        <text x="10" y="12" class="lab">CENTER POST, SIDE SECTION (front at left)</text>
+        <rect class="scr" x="20" y="22" width="20" height="170"/>
+        <text x="30" y="201" text-anchor="middle" class="dimt">screen</text>
+        <rect x="40" y="77" width="12" height="56" style="fill:var(--accent);opacity:.85;stroke:var(--fg);stroke-width:.6"/>
+        <text x="22" y="212" class="dimt">bridge bar (part of carrier) behind gusset</text>
+        <polygon class="pB" points="52,81 52,59 74,81"/><polygon class="pB" points="52,129 52,151 74,129"/>
+        <rect class="pB" x="52" y="81" width="132" height="48"/>
+        <line class="thin" x1="60" y1="105" x2="160" y2="105" style="stroke-dasharray:3 3"/>
+        <rect class="key" x="161" y="95" width="23" height="20"/>
+        <text x="160" y="76" text-anchor="middle" class="dimt">M3 insert</text>
+        <rect class="pA" x="184" y="22" width="12" height="81"/><rect class="pA" x="184" y="107" width="12" height="83"/>
+        <rect x="184" y="45" width="6" height="120" style="fill:var(--surface);stroke:none"/>
+        <rect class="pA" x="184" y="45" width="6" height="58"/><rect class="pA" x="184" y="107" width="6" height="58"/>
+        <rect class="pC" x="190" y="45" width="6" height="120"/>
+        <rect x="148" y="102" width="48" height="6" style="fill:var(--muted)"/>
+        <polygon points="196,96 196,114 190,108 190,102" style="fill:var(--muted)"/>
+        <text x="210" y="40" class="dimt">back cover squares</text>
+        <text x="210" y="50" class="dimt">3 mm; 1.5 mm under cap</text>
+        <text x="210" y="108" class="dimt">medallion cap</text>
+        <text x="210" y="118" class="dimt">Ø30 × 1.5 mm</text>
+        <text x="210" y="160" class="dimt">M3 × 12 screw</text>
+        <text x="210" y="170" class="dimt">into the post</text>
+        <line class="dim" x1="52" y1="146" x2="184" y2="146" style="display:none"/>
+        <line class="dim" x1="52" y1="160" x2="184" y2="160"/><line class="dim" x1="52" y1="156" x2="52" y2="164"/><line class="dim" x1="184" y1="156" x2="184" y2="164"/>
+        <text x="118" y="172" text-anchor="middle" class="dimt">post 33 mm long, Ø12</text>
+        <text x="63" y="56" class="dimt">gusset</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 10 · CENTER POST</span>
+      <h2>Why the middle needs a post</h2>
+      <p>The four back-cover squares meet at the center of the frame, 127 mm from any edge. Without support there, the inner corners can flex in, rattle, or pop out. The post holds all four with one screw.</p>
+      <ul>
+        <li><b>Printed as part of the carrier plate.</b> A bridge bar crosses the carrier's opening at mid-height, and the post rises 33 mm from it to exactly the cover's inside face. Four small gussets stiffen its base.</li>
+        <li><b>The Pi moves down 5 mm</b> to clear the bridge bar, which still leaves 58 mm below it for plugs.</li>
+        <li><b>Top end:</b> an M3 heat-set insert pressed into a 4.2 mm hole.</li>
+        <li><b>Cover:</b> each square has a quarter-circle step at its inner corner, thinned to 1.5 mm. The four steps form a round seat for the cap.</li>
+        <li><b>Cap:</b> a Ø30 × 1.5 mm disc with a small medallion, sitting flush. One M3 × 12 countersunk screw goes through it into the post, clamping all four corners at once.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 300" role="img" aria-label="Back cover made of four squares, showing the four corner screws, center cap, half-lap seams, keyholes, vents and cord notch">
+        <rect x="20" y="20" width="260" height="260" style="fill:var(--corner);stroke:var(--fg);stroke-width:.8"/>
+        <rect class="pA" x="23" y="23" width="127" height="127"/><rect class="pB" x="150" y="23" width="127" height="127"/>
+        <rect class="pB" x="23" y="150" width="127" height="127"/><rect class="pA" x="150" y="150" width="127" height="127"/>
+        <line x1="150" y1="23" x2="150" y2="277" style="stroke:var(--fg);stroke-width:.6"/><line x1="146" y1="23" x2="146" y2="277" class="thin" style="stroke-dasharray:3 3"/>
+        <line x1="23" y1="150" x2="277" y2="150" style="stroke:var(--fg);stroke-width:.6"/><line x1="23" y1="154" x2="277" y2="154" class="thin" style="stroke-dasharray:3 3"/>
+        <rect class="vent" x="40" y="28" width="96" height="6" rx="2"/><rect class="vent" x="164" y="28" width="96" height="6" rx="2"/>
+        <rect class="vent" x="40" y="266" width="96" height="6" rx="2"/><rect class="vent" x="164" y="266" width="96" height="6" rx="2"/>
+        <rect x="143" y="270" width="14" height="10" style="fill:var(--bg);stroke:var(--fg);stroke-width:.6"/>
+        <circle cx="150" cy="150" r="15" class="pC"/><circle cx="150" cy="150" r="2.5" style="fill:var(--key)"/>
+        <g style="fill:var(--key);stroke:var(--fg);stroke-width:.6">
+          <circle cx="35" cy="35" r="3"/><circle cx="265" cy="35" r="3"/><circle cx="35" cy="265" r="3"/><circle cx="265" cy="265" r="3"/>
+        </g>
+        <g style="fill:var(--bg);stroke:var(--fg);stroke-width:.8">
+          <circle cx="62" cy="56" r="4.5"/><rect x="59.5" y="56" width="5" height="12"/>
+          <circle cx="238" cy="56" r="4.5"/><rect x="235.5" y="56" width="5" height="12"/>
+        </g>
+        <g style="fill:var(--surface);stroke:var(--fg);stroke-width:.6"><circle cx="62" cy="244" r="7"/><circle cx="238" cy="244" r="7"/></g>
+        <text x="150" y="12" text-anchor="middle" class="dimt">BACK COVER FROM BEHIND · 4 squares, 5 screws</text>
+        <text x="44" y="46" class="dimt">screw</text>
+        <text x="72" y="72" class="dimt">keyhole</text>
+        <text x="72" y="248" class="dimt">bumper</text>
+        <text x="172" y="128" class="dimt">center cap</text>
+        <text x="159" y="210" class="dimt">half-lap seam</text>
+        <text x="150" y="294" text-anchor="middle" class="dimt">cord notch · vent slots top and bottom</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 11 · BACK COVER</span>
+      <h2>Five screws close the back</h2>
+      <ul>
+        <li><b>Sits in a rebate.</b> The back edge of every rail and corner block has a 3 × 3 mm step, so the cover sits flush and its outer edges are supported all the way around.</li>
+        <li><b>Half-lap seams.</b> Where two squares meet, each edge is cut to half thickness and overlaps its neighbor, so the seams can't gap or step and there's no straight line of sight inside.</li>
+        <li><b>Outer corners:</b> one countersunk M3 × 10 screw each, into the cover column in the corner block (Fig 12).</li>
+        <li><b>Inner corners:</b> all held by the center cap and post (Fig 10).</li>
+        <li><b>Keyholes:</b> through the top two squares, lined up with keyhole pockets molded into the top corner blocks, so the frame's weight goes into the corners, not the thin cover.</li>
+        <li><b>Bumpers:</b> 8 mm stick-on rubber feet on the bottom two squares, setting the air gap.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 285" role="img" aria-label="One corner block seen from the back with the cover removed, showing the cover column, carrier boss, keyhole pocket and two rail tabs">
+        <text x="10" y="12" class="lab">TOP CORNER BLOCK FROM BEHIND (cover off, 3× scale)</text>
+        <rect class="pC" x="20" y="22" width="189" height="189"/>
+        <rect x="29" y="31" width="180" height="180" style="fill:var(--partA);opacity:.55"/>
+        <rect class="tab" x="209" y="97" width="48" height="60" rx="3"/>
+        <rect class="tab" x="97" y="211" width="60" height="48" rx="3"/>
+        <circle cx="233" cy="127" r="6" class="boss"/><circle cx="233" cy="127" r="2.5" class="key"/>
+        <circle cx="127" cy="235" r="6" class="boss"/><circle cx="127" cy="235" r="2.5" class="key"/>
+        <circle cx="65" cy="67" r="18" class="boss"/><circle cx="65" cy="67" r="7.5" class="key"/>
+        <circle cx="170" cy="181" r="12" class="boss"/><circle cx="170" cy="181" r="5" class="key"/>
+        <rect x="116" y="52" width="48" height="40" rx="4" style="fill:var(--surface);stroke:var(--fg);stroke-width:.8"/>
+        <circle cx="140" cy="64" r="9" style="fill:var(--bg);stroke:var(--fg);stroke-width:.8"/><rect x="134" y="64" width="12" height="20" style="fill:var(--bg);stroke:var(--fg);stroke-width:.8"/>
+        <text x="65" y="100" text-anchor="middle" class="dimt">cover column</text>
+        <text x="65" y="110" text-anchor="middle" class="dimt">Ø12, full depth</text>
+        <text x="140" y="104" text-anchor="middle" class="dimt">keyhole pocket</text>
+        <text x="170" y="206" text-anchor="middle" class="dimt">carrier boss</text>
+        <text x="233" y="90" class="dimt" text-anchor="middle">rail tab</text>
+        <text x="127" y="272" text-anchor="middle" class="dimt">rail tab</text>
+        <text x="236" y="186" class="dimt">← to top rail</text>
+        <text x="20" y="232" class="dimt">↓ to side rail</text>
+        <line class="dim" x1="20" y1="218" x2="209" y2="218" style="display:none"/>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 12 · CORNER BLOCK</span>
+      <h2>Four connection points in every corner</h2>
+      <p>Each corner block is a hollow shell (front face plus two outer walls) with these solid features molded inside:</p>
+      <ul>
+        <li><b>Two rail tabs</b> reaching under the neighboring rails. An M3 screw through each goes into a heat-set insert in the rail (Fig 6).</li>
+        <li><b>Carrier boss:</b> a short Ø8 post on the inside of the front face, 8 mm tall, with an M3 insert. The carrier plate's corner tab screws onto it.</li>
+        <li><b>Cover column:</b> a Ø12 column running the full depth from the front face to the rebate, with an M3 insert at the back end. The back-cover square screws into it.</li>
+        <li><b>Keyhole pocket</b> (top corners only): a closed box behind the cover's keyhole slot, with a ledge the wall screw's head hooks behind.</li>
+        <li>The cover column also stiffens the block, since it ties the front face to the back edge.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="plate">
+    <div class="fig">
+      <svg viewBox="0 0 300 205" role="img" aria-label="Section through a corner block showing the carrier boss with the carrier tab, and the cover column with the back cover screw">
+        <text x="10" y="12" class="lab">SECTION THROUGH A CORNER BLOCK (front at left)</text>
+        <rect class="pC" x="20" y="22" width="9" height="166"/>
+        <rect class="pC" x="20" y="22" width="150" height="9"/>
+        <rect x="161" y="31" width="9" height="12" style="fill:var(--surface);stroke:var(--fg);stroke-width:.6"/>
+        <rect class="pC" x="29" y="46" width="132" height="36"/>
+        <rect class="key" x="144" y="56" width="17" height="16"/>
+        <rect class="pA" x="161" y="40" width="9" height="148"/>
+        <rect x="134" y="61" width="36" height="6" style="fill:var(--muted)"/><polygon points="170,56 170,72 164,67 164,61" style="fill:var(--muted)"/>
+        <rect class="pC" x="29" y="118" width="24" height="24"/>
+        <rect class="key" x="41" y="124" width="12" height="12"/>
+        <rect x="53" y="108" width="9" height="44" style="fill:var(--accent);opacity:.85;stroke:var(--fg);stroke-width:.6"/>
+        <rect x="38" y="127" width="30" height="6" style="fill:var(--muted)"/><rect x="62" y="123" width="5" height="14" style="fill:var(--muted)"/>
+        <rect class="scr" x="29" y="158" width="24" height="30"/>
+        <text x="180" y="40" class="dimt">3 × 3 rebate</text>
+        <text x="180" y="66" class="dimt">cover column, M3 insert,</text>
+        <text x="180" y="76" class="dimt">M3 × 10 through the cover</text>
+        <text x="180" y="120" class="dimt">back cover square</text>
+        <text x="72" y="128" class="dimt">carrier tab,</text>
+        <text x="72" y="138" class="dimt">M3 × 10</text>
+        <text x="60" y="178" class="dimt">screen edge</text>
+        <line class="dim" x1="20" y1="198" x2="170" y2="198"/><line class="dim" x1="20" y1="194" x2="20" y2="202"/><line class="dim" x1="170" y1="194" x2="170" y2="202"/>
+        <text x="95" y="196" text-anchor="middle" class="dimt">50 mm</text>
+      </svg>
+    </div>
+    <div class="notes">
+      <span class="no">FIG 13 · CORNER SECTION</span>
+      <h2>How the layers stack at a corner</h2>
+      <ul>
+        <li>The carrier boss is exactly as tall as the screen pocket is deep, so when the carrier screws down, its pads press the screen evenly into its foam.</li>
+        <li>The cover column runs front to back, so tightening the cover screw pulls against the solid front face, not a thin wall.</li>
+        <li>All inserts sit in the corner blocks or rails, never in the screen or cover, so every screw can be removed and refitted many times.</li>
+        <li>Print the corner blocks front-face-down: the column and bosses grow straight up, and need no supports.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="params">
+    <h2>Assembly order</h2>
+    <p>The steps run in this order because each one covers the screws of the one before.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Step</th><th>Do this</th><th>Hardware</th></tr></thead>
+      <tbody>
+        <tr><td class="v">1</td><td>Press heat-set inserts into the rails (8), carrier bosses (4), cover columns (4), center post (1) and Pi standoffs (4) with a soldering iron.</td><td class="v">17 × M3, 4 × M2.5 inserts</td></tr>
+        <tr><td class="v">2</td><td>Join corner blocks and rails face-down on a flat table.</td><td class="v">8 × M3 × 8</td></tr>
+        <tr><td class="v">3</td><td>Press the song tiles into the side recesses.</td><td class="n">glue optional</td></tr>
+        <tr><td class="v">4</td><td>Lay foam tape around the window, then set the screen face-down in its pocket.</td><td class="n">1 mm foam tape</td></tr>
+        <tr><td class="v">5</td><td>Stick the soft pads to the carrier and screw it onto the four carrier bosses.</td><td class="v">4 × M3 × 10</td></tr>
+        <tr><td class="v">6</td><td>Mount the Pi, plug in the HDMI ribbon, screen power, mic and power cord, then clip the cables.</td><td class="v">4 × M2.5 × 5</td></tr>
+        <tr><td class="v">7</td><td>Lay the four cover squares into the rebate, screw the outer corners, then fit the cap and center screw.</td><td class="v">4 × M3 × 10, 1 × M3 × 12 (countersunk)</td></tr>
+        <tr><td class="v">8</td><td>Stick bumpers on the bottom squares, put two screws in the wall, and hang it by the keyholes.</td><td class="n">2 rubber feet, 2 wall screws</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="params">
+    <h2>Printer notes</h2>
+    <p>Print all mating parts (rails, corners, keys) on the same printer so fit and color match.</p>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>Bambu Lab A1 mini</th><th>Creality Ender 3 Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Bed</td><td class="v">180 × 180 mm</td><td class="v">220 × 220 mm</td></tr>
+        <tr><td>Whole 7″-size frame (18.4 cm)</td><td class="n">No, must be split</td><td class="n">Yes, one piece</td></tr>
+        <tr><td>26 cm prototype frame</td><td class="n">Split (any layout)</td><td class="n">Split (any layout)</td></tr>
+        <tr><td>Starting clearance for keys and slip fits</td><td class="v">0.15 mm</td><td class="v">0.2–0.3 mm</td></tr>
+        <tr><td>Two colors in one part</td><td class="n">Yes, with the AMS lite</td><td class="n">Manual filament swap only</td></tr>
+        <tr><td>Best for</td><td class="n">Tiles, medallions, keys (fine detail)</td><td class="n">Longer rails and back panel</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="params">
+    <h2>Starting parameters for Onshape</h2>
+    <p>Enter these as variables (#name) in a Variable Studio so every feature references them. Screen numbers come from the seller's listing; measure the real screen before final prints.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Variable</th><th>Value</th><th>What it controls</th></tr></thead>
+      <tbody>
+        <tr><td><code>#outer</code></td><td class="v">260 mm</td><td class="n">Outer frame size (10″ sleeve)</td></tr>
+        <tr><td><code>#depth</code></td><td class="v">50 mm</td><td class="n">Front to back (45 mm in the Layout 1 drawings; 50 mm leaves room for the Pi behind the screen)</td></tr>
+        <tr><td><code>#wall</code></td><td class="v">3 mm</td><td class="n">Front plate and outer wall thickness</td></tr>
+        <tr><td><code>#window</code></td><td class="v">134 mm</td><td class="n">Visible opening, 1 mm smaller than the 135.4 mm image so the edges are hidden</td></tr>
+        <tr><td><code>#screenW</code> × <code>#screenH</code></td><td class="v">148.2 × 142.6 mm</td><td class="n">Screen board outline from listing; pocket adds <code>#fit</code></td></tr>
+        <tr><td><code>#fit</code></td><td class="v">0.5 mm</td><td class="n">Clearance around the screen board</td></tr>
+        <tr><td><code>#leg</code></td><td class="v">#outer / 2</td><td class="n">Corner piece leg length (130 mm)</td></tr>
+        <tr><td><code>#keyLen</code>, <code>#keyEnd</code>, <code>#keyWaist</code>, <code>#keyH</code></td><td class="v">20, 12, 6, 5 mm</td><td class="n">Bow-tie key</td></tr>
+        <tr><td><code>#keyFit</code></td><td class="v">0.15 mm</td><td class="n">Socket clearance per side</td></tr>
+        <tr><td><code>#boss</code></td><td class="v">6 mm</td><td class="n">Thickened area around each key socket</td></tr>
+        <tr><td><code>#tile</code>, <code>#tileGap</code>, <code>#recess</code></td><td class="v">40, 3.3, 1 mm</td><td class="n">Side tile size, spacing and recess depth</td></tr>
+        <tr><td><code>#piHoles</code></td><td class="v">58 × 49 mm, M2.5</td><td class="n">Raspberry Pi 5 mounting pattern</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+
+</body>
+</html>

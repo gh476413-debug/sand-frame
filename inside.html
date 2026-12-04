@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>html{color-scheme:light}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Sand Frame Inside</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a full-width 3D viewport like a CAD window, with a control strip and a parts legend below. */
+:root{
+  --bg:#eceeec; --surface:#fbfcfb; --fg:#18201c; --muted:#5a6762; --line:#d3dad6; --accent:#2c6b5a; --accent-fg:#fff;
+  --stage:#dfe2df; --chip:#e1e8e4;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#111513; --surface:#181e1b; --fg:#e4eae7; --muted:#93a29b; --line:#2a3430; --accent:#72c4aa; --accent-fg:#0c1210; --stage:#1b201e; --chip:#222b27; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#111513; --surface:#181e1b; --fg:#e4eae7; --muted:#93a29b; --line:#2a3430; --accent:#72c4aa; --accent-fg:#0c1210; --stage:#1b201e; --chip:#222b27; color-scheme:dark; }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:26px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.eyebrow{margin:0 0 6px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.02;letter-spacing:-.02em}
+.lede{margin:10px 0 0;max-width:72ch;color:var(--muted)}
+.stage{position:relative;height:min(640px,82vw);min-height:380px;border-radius:6px;overflow:hidden;background:var(--stage);touch-action:none}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:11px;white-space:nowrap;background:rgba(20,24,22,.82);color:#f2f2ec;padding:2px 6px;border-radius:3px}
+.lbl::after{content:"";position:absolute;left:50%;bottom:-4px;width:1px;height:4px;background:rgba(20,24,22,.82)}
+.hint{position:absolute;left:12px;bottom:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.err{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.group{display:flex;flex-direction:column;gap:6px;min-width:0}
+.group > span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--fg);padding:8px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px;padding-bottom:8px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:14px}
+.checks input,input[type=range]{accent-color:var(--accent)}
+input[type=range]{width:180px}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.parts{grid-template-columns:minmax(0,1fr)}}
+.part{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.sw{flex:none;width:14px;height:14px;border-radius:3px;margin-top:4px;border:1px solid rgba(0,0,0,.25)}
+.part b{display:block;font-size:14px}
+.part span{font-size:13px;color:var(--muted)}
+</style>
+
+<style>.sitenav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:1240px;margin:0 auto;padding-top:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px}.sitenav b{margin-right:8px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:12px}.sitenav a{color:var(--fg);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surface)}.sitenav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg,#fff)}.sitenav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}</style>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site"><b>Sand Frame</b><a href="./">Mockup</a><a href="build.html">Build drawings</a><a href="inside.html" aria-current="page">Inside in 3D</a></nav>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Sand Frame · prototype 1 · inside the frame</p>
+    <h1>Inside the frame, in 3D</h1>
+    <p class="lede">Layout 2 (corner blocks), 260 × 260 × 50 mm, drawn to scale. It opens from behind with the back cover off. Drag to turn it, scroll or pinch to zoom, and use the explode slider to pull the layers apart.</p>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="labels" id="labels"></div>
+    <span class="hint">Drag to rotate · scroll to zoom · right-drag to pan</span>
+  </div>
+
+  <div class="controls">
+    <div class="group"><span>View</span>
+      <div class="seg" id="views">
+        <button data-v="inside" aria-pressed="true">Inside (from behind)</button>
+        <button data-v="front" aria-pressed="false">Front</button>
+        <button data-v="side" aria-pressed="false">Side, on the wall</button>
+        <button data-v="exploded" aria-pressed="false">Exploded</button>
+      </div>
+    </div>
+    <div class="group"><span>Explode</span><input type="range" id="explode" min="0" max="1" step="0.01" value="0" aria-label="Explode layers"></div>
+    <div class="checks">
+      <label><input type="checkbox" id="cCover"> Back cover</label>
+      <label><input type="checkbox" id="cAir" checked> Airflow</label>
+      <label><input type="checkbox" id="cLabels" checked> Labels</label>
+      <label><input type="checkbox" id="cWall"> Wall</label>
+    </div>
+  </div>
+
+  <section class="parts" aria-label="Parts legend">
+    <div class="part"><i class="sw" style="background:#8e9a94"></i><div><b>Rails and corner blocks</b><span>Printed frame. Corners in a darker color with gold medallions; three song tiles on each outer side.</span></div></div>
+    <div class="part"><i class="sw" style="background:#1d2226"></i><div><b>Screen</b><span>7.6″ square, face-down in a pocket behind the 134 mm window.</span></div></div>
+    <div class="part"><i class="sw" style="background:#3f8f78"></i><div><b>Carrier plate</b><span>Open frame screwed to the rails. Holds the screen and carries the Pi, cable clips and center post.</span></div></div>
+    <div class="part"><i class="sw" style="background:#2f7a4c"></i><div><b>Raspberry Pi 5</b><span>On four standoffs behind the lower half of the screen, ports facing down.</span></div></div>
+    <div class="part"><i class="sw" style="background:#8a6cc4"></i><div><b>HDMI ribbon and screen power</b><span>Flat ribbon loop to the screen's video port; short USB cable for its power.</span></div></div>
+    <div class="part"><i class="sw" style="background:#d9a441"></i><div><b>Power cord</b><span>Single cord out the bottom center of the back cover, down the wall.</span></div></div>
+    <div class="part"><i class="sw" style="background:#c9d0cc"></i><div><b>Back cover</b><span>Four squares with vent slots along the top and bottom edges.</span></div></div>
+    <div class="part"><i class="sw" style="background:#4d93cf"></i><div><b>Airflow</b><span>In at the bottom, past the Pi, out the top; also up the 8 mm gap behind.</span></div></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(() => {
+const stage = document.getElementById('stage');
+if (!window.THREE || !THREE.OrbitControls) {
+  const e = document.createElement('div'); e.className = 'err';
+  e.textContent = 'The 3D viewer could not load. Check your connection and reload the page.'; stage.appendChild(e); return;
+}
+const $ = id => document.getElementById(id);
+const dark = () => {
+  const t = document.documentElement.getAttribute('data-theme');
+  return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+};
+
+// ---------- renderer / scene ----------
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); }
+catch (e) { const d = document.createElement('div'); d.className = 'err'; d.textContent = 'This browser cannot show 3D graphics (WebGL is off).'; stage.appendChild(d); return; }
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.insertBefore(renderer.domElement, stage.firstChild);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 5, 5000);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6f7572, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(-300, 400, 300); scene.add(key);
+const back = new THREE.DirectionalLight(0xffffff, 0.55); back.position.set(-200, 250, -400); scene.add(back);
+const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(300, 150, -400); scene.add(fill);
+
+const M = (c, o = {}) => { const m = new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.75, metalness: 0.02 }, o)); m.color.convertSRGBToLinear(); return m; };
+const mat = {
+  rail: M(0x8e9a94), corner: M(0x4f5c56), screen: M(0x1d2226, { roughness: 0.4 }), screenBack: M(0x9aa0a3, { metalness: 0.4, roughness: 0.45 }),
+  carrier: M(0x3f8f78), pi: M(0x2f7a4c, { roughness: 0.6 }), metal: M(0xb8bcbf, { metalness: 0.6, roughness: 0.35 }), black: M(0x222222),
+  fan: M(0x2a2d2f), hdmi: M(0x8a6cc4), usb: M(0x8a6cc4), power: M(0xd9a441), cover: M(0xc9d0cc, { transparent: true, opacity: 0.92 }),
+  vent: M(0x2a3330), boss: M(0xf2f2ec), pad: M(0xe0c36a), wall: M(0xe9e6df, { roughness: 0.95 }), air: new THREE.MeshBasicMaterial({ color: 0x4d93cf, transparent: true, opacity: 0.85 })
+};
+
+// ---------- textures ----------
+function chladni(a, b, s, size, draw) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = size; const ctx = cv.getContext('2d');
+  draw.bg(ctx, size);
+  const img = ctx.getImageData(0, 0, size, size), d = img.data;
+  for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) {
+    const u = (i + .5) / size, v = (j + .5) / size;
+    const F = Math.cos(a * Math.PI * u) * Math.cos(b * Math.PI * v) + s * Math.cos(b * Math.PI * u) * Math.cos(a * Math.PI * v);
+    const h = Math.exp(-(F * F) / draw.width);
+    const k = (j * size + i) * 4;
+    for (let c = 0; c < 3; c++) d[k + c] = d[k + c] * (1 - h) + draw.ink[c] * h;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; return t;
+}
+const solidBg = rgb => (ctx, n) => { ctx.fillStyle = `rgb(${rgb})`; ctx.fillRect(0, 0, n, n); };
+const sandBg = (ctx, n) => { ctx.fillStyle = '#1c2125'; ctx.fillRect(0, 0, n, n); };
+const screenTex = chladni(5, 7, 1, 512, { bg: sandBg, ink: [238, 226, 200], width: 0.004 });
+const medTex = chladni(2, 4, 1, 256, { bg: solidBg('79,92,86'), ink: [217, 164, 65], width: 0.006 });
+const tileModes = [[1, 4, 1], [2, 5, 1], [3, 5, -1], [1, 6, 1], [2, 7, 1], [3, 4, 1], [1, 5, -1], [2, 3, 1], [3, 7, 1], [1, 3, 1], [4, 5, 1], [2, 6, -1]];
+const tileTex = tileModes.map(m => chladni(m[0], m[1], m[2], 160, { bg: solidBg('142,154,148'), ink: [226, 232, 228], width: 0.012 }));
+
+// ---------- helpers ----------
+const groups = {};
+function grp(name) { const g = new THREE.Group(); g.userData.base = new THREE.Vector3(); scene.add(g); groups[name] = g; return g; }
+function box(w, h, d, m, x, y, z, parent) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); parent.add(o); return o; }
+function cyl(r, len, m, x, y, z, parent, axis = 'z') {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 24), m);
+  if (axis === 'z') o.rotation.x = Math.PI / 2; o.position.set(x, y, z); parent.add(o); return o;
+}
+function plateWithHole(w, h, hw, hh, t, m, parent, z, hx = 0, hy = 0) {
+  const s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.lineTo(-w / 2, -h / 2);
+  const p = new THREE.Path(); p.moveTo(hx - hw / 2, hy - hh / 2); p.lineTo(hx - hw / 2, hy + hh / 2); p.lineTo(hx + hw / 2, hy + hh / 2); p.lineTo(hx + hw / 2, hy - hh / 2); p.lineTo(hx - hw / 2, hy - hh / 2);
+  s.holes.push(p);
+  const g = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false });
+  const o = new THREE.Mesh(g, m); o.position.z = z; parent.add(o); return o;
+}
+const labels = [];
+function label(text, obj, offset, outside) { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = text; $('labels').appendChild(el); labels.push({ el, obj, offset: new THREE.Vector3(...offset), outside: !!outside }); }
+
+// Coordinates: mm. x right, y up, z toward the viewer standing in front. Front face at z = +25, back at z = -25.
+const H = 130, D = 25, W = 3, C = 63, WIN = 67;
+
+// ---------- frame ----------
+const frame = grp('frame');
+// front plate: rails (front strips) and corner fronts
+box(134, C, W, mat.rail, 0, H - C / 2, D - W / 2, frame); box(134, C, W, mat.rail, 0, -H + C / 2, D - W / 2, frame);
+box(C, 134, W, mat.rail, -H + C / 2, 0, D - W / 2, frame); box(C, 134, W, mat.rail, H - C / 2, 0, D - W / 2, frame);
+const medMat = new THREE.MeshStandardMaterial({ map: medTex, roughness: 0.7 });
+const cornerMats = [mat.corner, mat.corner, mat.corner, mat.corner, medMat, mat.corner];
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+  const cx = sx * (H - C / 2), cy = sy * (H - C / 2);
+  box(C, C, W, cornerMats, cx, cy, D - W / 2, frame);
+  // corner outer walls
+  box(W, C, 2 * D, mat.corner, sx * (H - W / 2), cy, 0, frame);
+  box(C, W, 2 * D, mat.corner, cx, sy * (H - W / 2), 0, frame);
+  // keyholes / bumpers on back
+  if (sy > 0) box(26, 14, 8, mat.corner, cx, cy + 6, -D - 4, frame);
+  else cyl(7, 8, mat.boss, cx, cy - 6, -D - 4, frame);
+}
+// rail outer walls with grooves for tile gaps
+box(134, W, 2 * D, mat.rail, 0, H - W / 2, 0, frame); box(134, W, 2 * D, mat.rail, 0, -H + W / 2, 0, frame);
+box(W, 134, 2 * D, mat.rail, -H + W / 2, 0, 0, frame); box(W, 134, 2 * D, mat.rail, H - W / 2, 0, 0, frame);
+// side tiles
+let ti = 0;
+for (let i = 0; i < 3; i++) {
+  const c = -67 + 44.67 * (i + .5);
+  const tm = () => { const m = new THREE.MeshStandardMaterial({ map: tileTex[ti++ % tileTex.length], roughness: 0.7 }); return m; };
+  const t1 = tm(), t2 = tm(), t3 = tm(), t4 = tm();
+  box(41.3, 1.2, 40, [mat.rail, mat.rail, t1, mat.rail, mat.rail, mat.rail], c, H + .6, 0, frame);
+  box(41.3, 1.2, 40, [mat.rail, mat.rail, mat.rail, t2, mat.rail, mat.rail], c, -H - .6, 0, frame);
+  box(1.2, 41.3, 40, [t3, mat.rail, mat.rail, mat.rail, mat.rail, mat.rail], H + .6, c, 0, frame);
+  box(1.2, 41.3, 40, [mat.rail, t4, mat.rail, mat.rail, mat.rail, mat.rail], -H - .6, c, 0, frame);
+}
+// cover columns in each corner block (full depth, M3 insert at the back)
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) cyl(6, 44, mat.corner, sx * 115, sy * 115, 0, frame);
+// screw bosses on corner blocks for carrier
+for (const [x, y] of [[-80, -77], [80, -77], [-80, 77], [80, 77]]) cyl(4, 8, mat.boss, x, y, 18, frame);
+
+// ---------- screen ----------
+const screen = grp('screen');
+const scrMats = [mat.screenBack, mat.screenBack, mat.screenBack, mat.screenBack, new THREE.MeshBasicMaterial({ map: screenTex }), mat.screenBack];
+const scrMesh = box(148.2, 142.6, 8, scrMats, 0, 0, 18, screen);
+box(16, 9, 4, mat.black, 59, -58, 12, screen); // screen ports (placeholder)
+label('Screen (7.6″)', scrMesh, [40, 62, -4]);
+const scrPorts = screen.children[1];
+label('Screen ports (confirm)', scrPorts, [0, 6, 0]);
+
+// ---------- carrier ----------
+const carrier = grp('carrier');
+const carMesh = plateWithHole(160, 154, 124, 112, 3, mat.carrier, carrier, 11, 0, 8);
+for (const [x, y] of [[-80, -77], [80, -77], [-80, 77], [80, 77]]) cyl(6, 3, mat.carrier, x, y, 12.5, carrier);
+// pads
+for (const [x, y] of [[-55, 60], [55, 60], [-55, -50], [55, -50]]) box(14, 14, 2, mat.pad, x, y, 13.5, carrier);
+// center post
+cyl(4, 33, mat.carrier, 0, 0, -5.5, carrier);
+// bridge bar for the center post
+box(124, 14, 3, mat.carrier, 0, 0, 12.5, carrier);
+// gussets
+for (const [dx, dy] of [[6, 0], [-6, 0], [0, 6], [0, -6]]) box(Math.abs(dx) ? 4 : 2, Math.abs(dy) ? 4 : 2, 6, mat.carrier, dx, dy, 8, carrier);
+// Pi mounting deck strip across the hole
+box(124, 14, 3, mat.carrier, 0, -60, 12.5, carrier);
+box(14, 70, 3, mat.carrier, -42, -30, 12.5, carrier); box(14, 70, 3, mat.carrier, 42, -30, 12.5, carrier);
+label('Carrier plate', carMesh, [-70, 70, 0]);
+label("Center post", carrier.children[9], [0, 30, -16]);
+
+// ---------- pi ----------
+const pi = grp('pi');
+const piY = -41;
+for (const [x, y] of [[-29, piY - 24.5], [29, piY - 24.5], [-29, piY + 24.5], [29, piY + 24.5]]) cyl(2.5, 5, mat.metal, x, y, 8.5, pi);
+const board = box(85, 56, 1.6, mat.pi, 0, piY, 5.2, pi);
+box(40, 40, 9, mat.fan, -5, piY + 2, 0, pi); cyl(16, 1, mat.black, -5, piY + 2, -4.8, pi);
+box(17, 21, 15, mat.metal, -33, piY + 14, -3, pi); box(17, 13, 15, mat.metal, -33, piY - 4, -3, pi); box(17, 13, 15, mat.metal, -33, piY - 19, -3, pi);
+box(9, 4, 3.5, mat.metal, 31, piY - 27, 2.6, pi); box(7, 4, 3, mat.metal, 17, piY - 27, 2.6, pi); box(7, 4, 3, mat.metal, 4, piY - 27, 2.6, pi);
+label('Raspberry Pi 5', board, [10, 30, -14]);
+
+// ---------- cables ----------
+const cables = grp('cables');
+function tube(points, r, m, flat) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.3);
+  const g = new THREE.TubeGeometry(curve, 80, r, 8, false);
+  const o = new THREE.Mesh(g, m); if (flat) o.scale.set(1, 1, 1); cables.add(o); return o;
+}
+const hd = tube([[17, piY - 29, 1], [17, -80, 0], [30, -92, 2], [55, -92, 6], [62, -80, 9], [59, -62, 11]], 1.6, mat.hdmi);
+const us = tube([[-42, piY - 4, -3], [-60, piY - 8, -4], [-66, -86, -2], [-40, -100, 2], [40, -100, 4], [64, -90, 8], [62, -62, 11]], 1.6, mat.usb);
+const pw = tube([[31, piY - 29, 2], [31, -84, 0], [10, -104, -6], [0, -118, -16], [0, -127, -24], [0, -134, -30], [0, -175, -31], [0, -240, -31]], 1.9, mat.power);
+const mic = tube([[-42, piY - 19, -3], [-70, -70, -6], [-92, -96, -2]], 1.3, mat.usb);
+box(14, 9, 8, mat.black, -97, -100, 0, cables);
+label('HDMI ribbon', hd, [40, -88, 6]);
+label('Power cord out', pw, [0, -180, -31], true);
+label('Mic behind medallion', cables.children[4], [0, 6, 0]);
+
+// ---------- back cover ----------
+const cover = grp('cover');
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+  box(126.5, 126.5, 3, mat.cover, sx * 63.5, sy * 63.5, -D + 1.5, cover);
+  for (let k = 0; k < 4; k++) box(14, 4, 3.2, mat.vent, sx * (20 + k * 22), sy * 118, -D + 1.5, cover);
+}
+cyl(15, 1.6, mat.corner, 0, 0, -D - 0.2, cover);
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) cyl(2.8, 0.8, mat.metal, sx * 115, sy * 115, -D - 0.2, cover);
+box(14, 8, 3.4, mat.vent, 0, -126, -D + 1.5, cover); // cord notch
+label('Back cover (4 squares)', cover.children[0], [-30, -30, -4], true);
+label('Vents', cover.children[1], [0, 8, -4], true);
+
+// ---------- wall ----------
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), mat.wall); wall.position.z = -D - 8.5; scene.add(wall);
+
+// ---------- airflow particles ----------
+const air = new THREE.Group(); scene.add(air);
+const parts = [];
+const sph = new THREE.SphereGeometry(1.6, 8, 8);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 160; i++) {
+  const behind = i % 4 === 0;
+  const m = new THREE.Mesh(sph, mat.air);
+  const p = { m, x: (rnd() - .5) * (behind ? 220 : 180), z: behind ? -D - 4.5 : -16 + rnd() * 18, y: -150 + rnd() * 300, v: 0.5 + rnd() * 0.6, behind };
+  m.position.set(p.x, p.y, p.z); air.add(m); parts.push(p);
+}
+
+// ---------- state ----------
+const explodeDir = { frame: 0, screen: 1, carrier: 2, pi: 3, cables: 3, cover: 4 };
+let explode = 0;
+function applyExplode() {
+  for (const k in groups) groups[k].position.z = -explodeDir[k] * explode * 42;
+  groups.cables.visible = explode < 0.08;
+  air.visible = $('cAir').checked && explode < 0.08;
+}
+function setCover(on) { groups.cover.visible = on; }
+$('cCover').addEventListener('change', e => { setCover(e.target.checked); });
+$('cAir').addEventListener('change', applyExplode);
+$('cWall').addEventListener('change', e => { wall.visible = e.target.checked; });
+$('cLabels').addEventListener('change', e => { $('labels').style.display = e.target.checked ? '' : 'none'; });
+$('explode').addEventListener('input', e => { explode = +e.target.value; applyExplode(); });
+
+const VIEWS = {
+  inside: { pos: [-360, 210, -520], explode: 0, cover: false, wall: false },
+  front: { pos: [0, 0, 640], explode: 0, cover: true, wall: false },
+  side: { pos: [-600, 90, -170], explode: 0, cover: true, wall: true },
+  exploded: { pos: [-600, 250, -260], explode: 1, cover: true, wall: false }
+};
+let anim = null;
+function goView(name) {
+  const v = VIEWS[name];
+  [...$('views').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === name ? 'true' : 'false'));
+  $('cCover').checked = v.cover; setCover(v.cover);
+  $('cWall').checked = v.wall; wall.visible = v.wall;
+  const from = camera.position.clone(), to = new THREE.Vector3(...v.pos), e0 = explode, e1 = v.explode;
+  const t0 = performance.now(), dur = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 700;
+  anim = t => {
+    const k = Math.min(1, (t - t0) / dur), s = k * k * (3 - 2 * k);
+    camera.position.lerpVectors(from, to, s); explode = e0 + (e1 - e0) * s; $('explode').value = explode; applyExplode();
+    controls.target.set(0, -10, 0); if (k >= 1) anim = null;
+  };
+}
+$('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goView(b.dataset.v); });
+
+camera.position.set(...VIEWS.inside.pos); controls.target.set(0, -10, 0);
+setCover(false); wall.visible = false; applyExplode();
+
+// ---------- loop ----------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+const v3 = new THREE.Vector3();
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(t) {
+  if (anim) anim(t);
+  controls.update();
+  if (air.visible && !reduce) for (const p of parts) {
+    p.y += p.v * 1.2; if (p.y > 150) p.y = -150;
+    const inside = !p.behind;
+    p.m.position.set(p.x + (inside ? Math.sin((p.y + p.x) * 0.03) * 3 : 0), p.y, p.z);
+    p.m.visible = p.behind ? true : (Math.abs(p.y) < 128);
+  }
+  renderer.render(scene, camera);
+  if ($('cLabels').checked) {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    for (const L of labels) {
+      let vis = true, o = L.obj;
+      while (o) { if (o.visible === false) { vis = false; break; } o = o.parent; }
+      if (!vis || (!L.outside && (camera.position.z > 150 || groups.cover.visible) && explode < 0.3)) { L.el.style.display = 'none'; continue; }
+      L.obj.getWorldPosition(v3);
+      if (L.obj.geometry && L.obj.geometry.type === 'TubeGeometry') v3.set(0, 0, 0).add(L.obj.parent.position);
+      v3.add(L.offset).project(camera);
+      if (v3.z > 1) { L.el.style.display = 'none'; continue; }
+      L.el.style.display = '';
+      L.el.style.left = ((v3.x + 1) / 2 * w) + 'px'; L.el.style.top = ((1 - v3.y) / 2 * h) + 'px';
+    }
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+scene.background = null; renderer.setClearColor(dark() ? 0x1b201e : 0xdfe2df, 1);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => renderer.setClearColor(dark() ? 0x1b201e : 0xdfe2df, 1));
+window.__frame3d = { goView };
+})();
+</script>
+
+</body>
+</html>
